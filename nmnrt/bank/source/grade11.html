@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)https://nhantri.top/nganhangde/nhdsinh11.html -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGÂN HÀNG CÂU HỎI</title>
+    <link rel="stylesheet" href="./NGÂN HÀNG CÂU HỎI 11_files/loccauhoi.css">
+    <link rel="stylesheet" href="./NGÂN HÀNG CÂU HỎI 11_files/katex.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./NGÂN HÀNG CÂU HỎI 11_files/css2" rel="stylesheet">
+    <script src="./NGÂN HÀNG CÂU HỎI 11_files/katex.min.js"></script>
+    <script src="./NGÂN HÀNG CÂU HỎI 11_files/auto-render.min.js"></script>
+
+    <script>
+        // Hàm render LaTeX
+        function renderMath(element) {
+            renderMathInElement(element, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false }
+                ],
+                throwOnError: false
+            });
+        }
+
+        // Theo dõi thay đổi DOM
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                mutation.addedNodes.forEach((node) => {
+                    if (node.nodeType === 1) {
+                        renderMath(node);
+                    }
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            observer.observe(document.body, { childList: true, subtree: true });
+            renderMath(document.body);
+        });
+    </script>
+
+    <!-- ===================== GIAO DIỆN MỚI ===================== -->
+    <style>
+        :root {
+            --bg: #f3f6f5;
+            --card: #ffffff;
+            --ink: #15302a;
+            --muted: #5d716c;
+            --line: #e1e9e6;
+            --soft: #f6faf9;
+            --brand: #0f766e;
+            --brand-2: #14b8a6;
+            --brand-soft: #e6f6f3;
+            --mc: #2563eb;
+            --mc-bg: #eef4ff;
+            --mc-line: #bfd3fe;
+            --tf: #c2610c;
+            --tf-bg: #fff6e8;
+            --tf-line: #f8d39b;
+            --sa: #7c3aed;
+            --sa-bg: #f4f0ff;
+            --sa-line: #d6c6fd;
+            --ok: #15803d;
+            --warn: #b45309;
+            --bad: #dc2626;
+            --radius: 16px;
+            --shadow: 0 1px 2px rgba(16, 40, 35, .05), 0 10px 30px rgba(16, 40, 35, .07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 120px;
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--ink);
+            background: var(--bg);
+            max-width: none;
+        }
+
+        .wrap {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- Đăng nhập ---------- */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: radial-gradient(circle at 30% 20%, rgba(20, 184, 166, .35), transparent 55%), rgba(8, 28, 24, .72);
+            backdrop-filter: blur(6px);
+        }
+
+            .overlay .login-box {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: min(380px, calc(100% - 32px));
+                margin: 0;
+                padding: 32px 28px 26px;
+                background: #fff;
+                border: none;
+                border-radius: 20px;
+                box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
+                text-align: left;
+            }
+
+                .overlay .login-box h2 {
+                    margin: 0 0 4px;
+                    font-size: 22px;
+                    color: var(--ink);
+                    text-align: left;
+                }
+
+                    .overlay .login-box h2::after {
+                        content: "Ngân hàng câu hỏi Sinh học 11";
+                        display: block;
+                        margin-top: 2px;
+                        font-size: 13px;
+                        font-weight: 500;
+                        color: var(--muted);
+                    }
+
+                .overlay .login-box form {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+                    margin-top: 18px;
+                }
+
+                .overlay .login-box label {
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: var(--muted);
+                    margin-top: 6px;
+                }
+
+                .overlay .login-box input {
+                    width: 100%;
+                    height: 44px;
+                    padding: 0 14px;
+                    margin: 0;
+                    font: inherit;
+                    border: 1px solid var(--line);
+                    border-radius: 10px;
+                    background: var(--soft);
+                }
+
+                    .overlay .login-box input:focus {
+                        outline: none;
+                        border-color: var(--brand-2);
+                        box-shadow: 0 0 0 3px rgba(20, 184, 166, .2);
+                        background: #fff;
+                    }
+
+                .overlay .login-box button {
+                    margin-top: 16px;
+                    height: 46px;
+                    border: 0;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    font: inherit;
+                    font-weight: 600;
+                    color: #fff;
+                    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+                }
+
+                .overlay .login-box #error {
+                    margin: 12px 0 0;
+                    font-size: 14px;
+                }
+
+        /* ---------- Header ---------- */
+        .app-header {
+            background: linear-gradient(120deg, #0b5a54 0%, #0f766e 45%, #14b8a6 100%);
+            color: #fff;
+            padding: 30px 0 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .app-header::after {
+                content: "";
+                position: absolute;
+                right: -80px;
+                top: -120px;
+                width: 380px;
+                height: 380px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, .08);
+            }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            width: 54px;
+            height: 54px;
+            flex: none;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .25);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 26px;
+            letter-spacing: .3px;
+            color: #fff;
+            text-align: left;
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            opacity: .85;
+            font-size: 14px;
+        }
+
+        main.wrap {
+            margin-top: -46px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ---------- Card ---------- */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(225, 233, 230, .7);
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 18px 22px;
+        }
+
+            .card-head h2 {
+                margin: 0;
+                font-size: 17px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-align: left;
+            }
+
+                .card-head h2 .num {
+                    width: 28px;
+                    height: 28px;
+                    border-radius: 8px;
+                    display: grid;
+                    place-items: center;
+                    background: var(--brand-soft);
+                    color: var(--brand);
+                    font-size: 14px;
+                }
+
+            .card-head .sub {
+                margin: 2px 0 0 38px;
+                font-size: 13px;
+                color: var(--muted);
+            }
+
+        .card-body {
+            padding: 0 22px 22px;
+        }
+
+        details.card > summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+            details.card > summary-webkit-details-marker {
+                display: none;
+            }
+
+            details.card > summary .chev {
+                transition: transform .2s;
+                color: var(--muted);
+            }
+
+        details.card[open] > summary .chev {
+            transform: rotate(180deg);
+        }
+
+        /* ---------- Tabs ---------- */
+        .tabs {
+            display: inline-flex;
+            gap: 4px;
+            padding: 4px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 9px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+            .tab:hover {
+                color: var(--ink);
+            }
+
+            .tab.active {
+                background: #fff;
+                color: var(--brand);
+                font-weight: 600;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+            }
+
+        .tab-panel {
+            display: none;
+        }
+
+            .tab-panel.active {
+                display: block;
+                animation: fade .2s ease;
+            }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .panel-title {
+            margin: 16px 0 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--brand);
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        /* ---------- Bảng ma trận ---------- */
+        .table-scroll {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        table.mtable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            margin: 0;
+            background: #fff;
+        }
+
+            table.mtable th, table.mtable td {
+                border: 1px solid var(--line);
+                padding: 7px 8px;
+                text-align: center;
+                vertical-align: middle;
+                color: var(--ink);
+            }
+
+            table.mtable tr > :first-child {
+                border-left: 0;
+            }
+
+            table.mtable tr > :last-child {
+                border-right: 0;
+            }
+
+            table.mtable thead tr:first-child > * {
+                border-top: 0;
+            }
+
+            table.mtable tbody tr:last-child > *, table.mtable tfoot tr:last-child > * {
+                border-bottom: 0;
+            }
+
+            table.mtable thead th {
+                background: #eef5f3;
+                font-weight: 600;
+                font-size: 12.5px;
+                white-space: nowrap;
+            }
+
+            table.mtable td.left {
+                text-align: left;
+                min-width: 200px;
+            }
+
+            table.mtable td.chapter {
+                font-weight: 600;
+                background: var(--soft);
+            }
+
+            table.mtable td.ratio {
+                font-weight: 600;
+                color: var(--brand);
+                white-space: nowrap;
+            }
+
+            table.mtable tbody tr:hover td {
+                background: #f9fcfb;
+            }
+
+            table.mtable tfoot td, table.mtable tfoot th, table.mtable tr.sum td {
+                background: var(--brand-soft);
+                font-weight: 600;
+            }
+
+            table.mtable td:empty::after {
+                content: "·";
+                color: #c7d3cf;
+            }
+
+        /* ---------- Mã năng lực ---------- */
+        .levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .level {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: var(--soft);
+        }
+
+            .level h3 {
+                margin: 0 0 10px;
+                font-size: 15px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                text-align: left;
+            }
+
+                .level h3 .tag {
+                    font-size: 11px;
+                    font-weight: 700;
+                    padding: 2px 8px;
+                    border-radius: 99px;
+                    color: #fff;
+                }
+
+            .level.nb h3 .tag {
+                background: #0ea5e9;
+            }
+
+            .level.th h3 .tag {
+                background: #f59e0b;
+            }
+
+            .level.vd h3 .tag {
+                background: #e11d48;
+            }
+
+            .level ul {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .level li {
+                font-size: 13.5px;
+                text-align: justify;
+                display: grid;
+                grid-template-columns: 44px 1fr;
+                gap: 8px;
+            }
+
+                .level li code {
+                    font-family: inherit;
+                    font-size: 11.5px;
+                    font-weight: 700;
+                    color: var(--brand);
+                    background: #fff;
+                    border: 1px solid var(--line);
+                    border-radius: 6px;
+                    text-align: center;
+                    height: fit-content;
+                    padding: 1px 0;
+                }
+
+        /* ---------- Bảng chọn câu hỏi ---------- */
+        .format-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            font-size: 12.5px;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 99px;
+            border: 1px solid;
+        }
+
+            .pill.mc {
+                color: var(--mc);
+                background: var(--mc-bg);
+                border-color: var(--mc-line);
+            }
+
+            .pill.tf {
+                color: var(--tf);
+                background: var(--tf-bg);
+                border-color: var(--tf-line);
+            }
+
+            .pill.sa {
+                color: var(--sa);
+                background: var(--sa-bg);
+                border-color: var(--sa-line);
+            }
+
+        .controls {
+            display: block;
+            padding: 0;
+            margin: 0;
+            background: none;
+            box-shadow: none;
+        }
+
+        .qscroll {
+            max-height: 72vh;
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        table.qtable {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13.5px;
+            margin: 0;
+        }
+
+            table.qtable th, table.qtable td {
+                border: 0;
+                border-bottom: 1px solid var(--line);
+                padding: 5px 4px;
+                text-align: center;
+                background: #fff;
+                color: var(--ink);
+            }
+
+            table.qtable thead th {
+                position: sticky;
+                z-index: 3;
+                font-weight: 600;
+            }
+
+            table.qtable thead tr.h1 th {
+                top: 0;
+                height: 42px;
+                font-size: 13px;
+            }
+
+            table.qtable thead tr.h2 th {
+                top: 42px;
+                font-size: 11.5px;
+                letter-spacing: .3px;
+                color: var(--muted);
+                background: #fbfdfc;
+            }
+
+            table.qtable th.g-mc {
+                background: var(--mc-bg);
+                color: var(--mc);
+                box-shadow: inset 0 3px 0 var(--mc);
+            }
+
+            table.qtable th.g-tf {
+                background: var(--tf-bg);
+                color: var(--tf);
+                box-shadow: inset 0 3px 0 #f59e0b;
+            }
+
+            table.qtable th.g-sa {
+                background: var(--sa-bg);
+                color: var(--sa);
+                box-shadow: inset 0 3px 0 var(--sa);
+            }
+
+            table.qtable th.g-total {
+                background: var(--brand-soft);
+                color: var(--brand);
+                box-shadow: inset 0 3px 0 var(--brand);
+            }
+
+            table.qtable .gs {
+                border-left: 1px solid var(--line);
+            }
+
+            table.qtable th.topic-h, table.qtable td.topic {
+                position: sticky;
+                left: 0;
+                text-align: left;
+                z-index: 2;
+            }
+
+            table.qtable thead th.topic-h {
+                z-index: 4;
+                background: #fbfdfc;
+                padding-left: 14px;
+                color: var(--muted);
+                font-size: 12px;
+            }
+
+            table.qtable td.topic {
+                padding: 6px 12px 6px 14px;
+                min-width: 250px;
+                border-right: 1px solid var(--line);
+            }
+
+        .t-name {
+            display: block;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .t-code {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: .3px;
+        }
+
+        table.qtable tr.group th {
+            text-align: left;
+            padding: 9px 14px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            color: var(--brand);
+            background: #eef6f4;
+            border-bottom: 1px solid var(--line);
+        }
+
+            table.qtable tr.group th span {
+                position: sticky;
+                left: 14px;
+            }
+
+        table.qtable tbody tr[data-row]:hover td {
+            background: #f8fbfa;
+        }
+
+        table.qtable tr.has-value td.topic {
+            box-shadow: inset 3px 0 0 var(--brand-2);
+        }
+
+        table.qtable tr.has-value .t-name {
+            color: var(--brand);
+            font-weight: 600;
+        }
+
+        table.qtable td.row-total {
+            font-weight: 700;
+            color: var(--brand);
+            min-width: 54px;
+        }
+
+        table.qtable tr:not(.has-value) td.row-total {
+            color: #c2cfcb;
+            font-weight: 500;
+        }
+
+        table.qtable input[type=number] {
+            width: 42px;
+            height: 32px;
+            margin: 0;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 600;
+            text-align: center;
+            color: var(--ink);
+            background: #fff;
+            -moz-appearance: textfield;
+            appearance: textfield;
+            transition: border-color .15s, box-shadow .15s, background .15s;
+        }
+
+        table.qtable input::-webkit-outer-spin-button,
+        table.qtable input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        table.qtable input.is-zero {
+            color: #a8b7b3;
+            background: var(--soft);
+            font-weight: 500;
+        }
+
+        table.qtable input:hover {
+            border-color: #b9cbc6;
+        }
+
+        table.qtable input:focus {
+            outline: none;
+            border-color: var(--brand-2);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, .22);
+            background: #fff;
+            color: var(--ink);
+        }
+
+        table.qtable td.c-mc input:not(.is-zero) {
+            background: var(--mc-bg);
+            border-color: var(--mc-line);
+            color: var(--mc);
+        }
+
+        table.qtable td.c-tf input:not(.is-zero) {
+            background: var(--tf-bg);
+            border-color: var(--tf-line);
+            color: var(--tf);
+        }
+
+        table.qtable td.c-sa input:not(.is-zero) {
+            background: var(--sa-bg);
+            border-color: var(--sa-line);
+            color: var(--sa);
+        }
+
+        .hint {
+            margin: 12px 2px 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+            .hint b {
+                color: var(--ink);
+            }
+
+        /* ---------- Lỗi ---------- */
+        .error {
+            margin: 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            text-align: left;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--bad);
+            font-weight: 500;
+        }
+
+            .error:empty {
+                display: none;
+            }
+
+        /* ---------- Thanh thao tác ---------- */
+        .action-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--line);
+            box-shadow: 0 -8px 30px rgba(16, 40, 35, .08);
+        }
+
+        .bar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 20px;
+            flex-wrap: wrap;
+        }
+
+        .counters {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            padding: 6px 11px;
+            border-radius: 99px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+            .counter b {
+                color: var(--ink);
+                font-size: 14px;
+            }
+
+            .counter .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #cbd5d2;
+            }
+
+            .counter[data-state="under"] .dot {
+                background: #f59e0b;
+            }
+
+            .counter[data-state="ok"] {
+                border-color: #bbf7d0;
+                background: #f0fdf4;
+            }
+
+                .counter[data-state="ok"] .dot {
+                    background: var(--ok);
+                }
+
+            .counter[data-state="over"] {
+                border-color: #fecaca;
+                background: #fef2f2;
+            }
+
+                .counter[data-state="over"] .dot {
+                    background: var(--bad);
+                }
+
+        .action-bar .total {
+            margin: 0 0 0 6px;
+            padding: 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+            background: none;
+            border: 0;
+        }
+
+            .action-bar .total #total-questions {
+                display: inline-block;
+                min-width: 34px;
+                margin-left: 4px;
+                padding: 3px 10px;
+                border-radius: 99px;
+                font-weight: 700;
+                color: #fff;
+                text-align: center;
+                background: var(--brand);
+            }
+
+        .action-bar .buttons {
+            display: flex;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 42px;
+            padding: 0 18px;
+            margin: 0;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 11px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform .1s, box-shadow .15s, background .15s;
+        }
+
+            .btn:active {
+                transform: translateY(1px);
+            }
+
+            .btn.primary {
+                color: #fff;
+                background: linear-gradient(135deg, var(--brand), var(--brand-2));
+                box-shadow: 0 6px 16px rgba(15, 118, 110, .28);
+            }
+
+                .btn.primary:hover {
+                    box-shadow: 0 8px 22px rgba(15, 118, 110, .38);
+                }
+
+            .btn.secondary {
+                color: var(--brand);
+                background: var(--brand-soft);
+                border-color: #bfe6df;
+            }
+
+                .btn.secondary:hover {
+                    background: #d8f1ec;
+                }
+
+            .btn.ghost {
+                color: var(--muted);
+                background: transparent;
+                border-color: var(--line);
+            }
+
+                .btn.ghost:hover {
+                    color: var(--bad);
+                    border-color: #fecaca;
+                    background: #fef2f2;
+                }
+
+        /* ---------- Kết quả đề ---------- */
+        .output-empty {
+            text-align: center;
+            padding: 34px 20px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+            .output-empty svg {
+                opacity: .5;
+                margin-bottom: 8px;
+            }
+
+        #output.has-content .output-empty {
+            display: none;
+        }
+
+        #output:not(.has-content) .output-actions {
+            display: none;
+        }
+
+        .paper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 48px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(16, 40, 35, .06);
+            font-family: Cambria, 'Times New Roman', serif;
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .exam, .answers {
+            margin: 0;
+            padding: 0;
+            background: none;
+            border: 0;
+            box-shadow: none;
+        }
+
+            .exam:empty, .answers:empty {
+                display: none;
+            }
+
+            .answers:not(:empty) {
+                margin-top: 28px;
+                padding-top: 22px;
+                border-top: 2px dashed var(--line);
+            }
+
+        .paper img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 8px auto;
+        }
+
+        .paper .question {
+            margin-bottom: 14px;
+        }
+
+        .paper table.opt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2px 0;
+        }
+
+            .paper table.opt-table td {
+                border: none;
+                padding: 2px 6px 2px 0;
+                vertical-align: top;
+            }
+
+        .paper table:not(.opt-table) {
+            border-collapse: collapse;
+        }
+
+            .paper table:not(.opt-table) td, .paper table:not(.opt-table) th {
+                border: 1px solid #ccc;
+                padding: 4px 8px;
+            }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .levels {
+                grid-template-columns: 1fr;
+            }
+
+            .paper {
+                padding: 24px 18px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 0 12px;
+            }
+
+            .brand h1 {
+                font-size: 20px;
+            }
+
+            .card-head, .card-body {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+                .card-head .sub {
+                    margin-left: 0;
+                }
+
+            table.qtable td.topic {
+                min-width: 170px;
+            }
+
+            .bar-inner {
+                padding: 10px 12px;
+            }
+
+            .btn {
+                height: 38px;
+                padding: 0 12px;
+                font-size: 13px;
+            }
+
+            body {
+                padding-bottom: 170px;
+            }
+        }
+
+        /* ---------- In ---------- */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+
+            .app-header, .action-bar, .no-print, .overlay, #output .card-head, .output-empty {
+                display: none !important;
+            }
+
+            main.wrap {
+                margin: 0;
+                padding: 0;
+                max-width: none;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 0;
+            }
+
+            .card-body {
+                padding: 0;
+            }
+
+            .paper {
+                border: 0;
+                box-shadow: none;
+                padding: 0;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="overlay" class="overlay" style="display: none;">
+        <div id="loginBox" class="login-box">
+            <h2>Đăng nhập</h2>
+            <form onsubmit="return handleLogin(event)">
+                <label for="username">Họ và tên</label>
+                <input type="text" id="username" required="" autocomplete="username">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" required="" autocomplete="current-password">
+                <button type="submit">Đăng nhập</button>
+            </form>
+            <p id="error" style="color: red; display: none;">Sai tên hoặc mật khẩu</p>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <div class="wrap">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+                        <path d="M7 2c0 5 10 5 10 10S7 17 7 22"></path>
+                        <path d="M17 2c0 5-10 5-10 10s10 5 10 10"></path>
+                        <path d="M8.5 5h7M8.5 19h7M10 8.5h4M10 15.5h4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Ngân hàng câu hỏi Sinh học 11</h1>
+                    <p>Chọn số câu theo chủ đề và mức độ → tạo đề kiểm tra → xuất file Word</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Ma trận đề -->
+        <details class="card no-print" open="">
+            <summary class="card-head">
+                <div>
+                    <h2><span class="num">1</span>Ma trận đề tham khảo</h2>
+                    <p class="sub">Đối chiếu khi phân bổ số câu cho từng chủ đề · mỗi ý 0,25 điểm</p>
+                </div>
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="card-body">
+                <div class="tabs" role="tablist">
+                    <button type="button" class="tab active" data-tab="m-hk1">Học kì I – Lớp 11</button>
+                    <button type="button" class="tab" data-tab="m-hk2">Học kì II – Lớp 11</button>
+                </div>
+                <div class="tab-panel active" id="m-hk1">
+                    <div class="panel-title">Ma trận đề học kì I Sinh học lớp 11</div>
+                    <div class="table-scroll"><table class="mtable"><thead><tr><th rowspan="3">TT</th><th rowspan="3">Chủ đề / Chương</th><th rowspan="3">Nội dung / đơn vị kiến thức</th><th colspan="15">Mức độ đánh giá</th><th rowspan="3">Tỉ lệ điểm</th></tr><tr><th colspan="3">TNKQ</th><th colspan="3">“Đúng – Sai”</th><th colspan="3">Trả lời ngắn</th><th colspan="3">Tự luận</th><th colspan="3">Tổng</th></tr><tr><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th></tr></thead><tbody><tr><td class="chapter" rowspan="4">1</td><td class="chapter" rowspan="4">TĐC và chuyển hoá NL ở thực vật</td><td class="left">Khái quát về TĐC và chuyển hoá NL</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td class="ratio">2,5%</td></tr><tr><td class="left">Trao đổi nước và khoáng ở thực vật</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>1</td><td></td><td>1</td><td></td><td></td><td></td><td>2</td><td>1</td><td>1</td><td class="ratio">10%</td></tr><tr><td class="left">Quang hợp ở thực vật</td><td></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td></td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>2</td><td>3</td><td>3</td><td class="ratio">20%</td></tr><tr><td class="left">Hô hấp ở thực vật</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td>1</td><td>1</td><td></td><td>2</td><td>2</td><td></td><td class="ratio">10%</td></tr><tr><td class="chapter" rowspan="5">2</td><td class="chapter" rowspan="5">TĐC và chuyển hoá NL ở động vật</td><td class="left">Dinh dưỡng và tiêu hoá ở động vật</td><td></td><td>1</td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td></td><td class="ratio">5%</td></tr><tr><td class="left">Hô hấp ở động vật</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td class="ratio">2,5%</td></tr><tr><td class="left">Tuần hoàn ở động vật</td><td></td><td>1</td><td>1</td><td>2</td><td>1</td><td>2</td><td></td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td>4</td><td class="ratio">25%</td></tr><tr><td class="left">Miễn dịch ở người và động vật</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td></td><td></td><td></td><td>1</td><td>1</td><td>1</td><td class="ratio">7,5%</td></tr><tr><td class="left">Bài tiết và cân bằng nội môi</td><td></td><td></td><td>1</td><td></td><td></td><td></td><td>1</td><td></td><td>1</td><td>2</td><td>1</td><td>1</td><td>3</td><td>1</td><td>3</td><td class="ratio">17,5%</td></tr></tbody><tfoot><tr><td colspan="3">Tổng số câu</td><td>5</td><td>4</td><td>3</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td><td>3</td><td>5</td><td>4</td><td>3</td><td>16</td><td>12</td><td>12</td><td>40</td></tr><tr><td colspan="3">Tổng số điểm</td><td colspan="3">3</td><td colspan="3">2</td><td colspan="3">2</td><td colspan="3">3</td><td>4</td><td>3</td><td>3</td><td>10</td></tr><tr><td colspan="3">Tỉ lệ %</td><td colspan="3">30%</td><td colspan="3">20%</td><td colspan="3">20%</td><td colspan="3">30%</td><td>40%</td><td>30%</td><td>30%</td><td>100%</td></tr></tfoot></table></div>
+                </div>
+                <div class="tab-panel" id="m-hk2">
+                    <div class="panel-title">Ma trận đề học kì II Sinh học lớp 11</div>
+                    <div class="table-scroll"><table class="mtable"><thead><tr><th rowspan="3">TT</th><th rowspan="3">Chủ đề / Chương</th><th rowspan="3">Nội dung / đơn vị kiến thức</th><th colspan="15">Mức độ đánh giá</th><th rowspan="3">Tỉ lệ điểm</th></tr><tr><th colspan="3">TNKQ</th><th colspan="3">“Đúng – Sai”</th><th colspan="3">Trả lời ngắn</th><th colspan="3">Tự luận</th><th colspan="3">Tổng</th></tr><tr><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th></tr></thead><tbody><tr><td class="chapter" rowspan="3">1</td><td class="chapter" rowspan="3">Cảm ứng ở sinh vật</td><td class="left">Khái quát về cảm ứng ở sinh vật</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td class="ratio">2,5%</td></tr><tr><td class="left">Cảm ứng ở thực vật</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td>1</td><td></td><td></td><td></td><td>2</td><td></td><td>1</td><td class="ratio">7,5%</td></tr><tr><td class="left">Cảm ứng ở động vật</td><td></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td></td><td></td><td></td><td>2</td><td>1</td><td>1</td><td>3</td><td>3</td><td>3</td><td class="ratio">22,5%</td></tr><tr><td class="chapter" rowspan="3">2</td><td class="chapter" rowspan="3">Sinh trưởng và phát triển</td><td class="left">Khái quát về sinh trưởng và phát triển</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td class="ratio">2,5%</td></tr><tr><td class="left">Sinh trưởng và phát triển ở thực vật</td><td></td><td>1</td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>1</td><td class="ratio">12,5%</td></tr><tr><td class="left">Sinh trưởng và phát triển ở động vật</td><td></td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>2</td><td>2</td><td class="ratio">10%</td></tr><tr><td class="chapter" rowspan="3">3</td><td class="chapter" rowspan="3">Sinh sản ở sinh vật</td><td class="left">Khái quát về sinh sản ở sinh vật</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td class="ratio">2,5%</td></tr><tr><td class="left">Sinh sản ở thực vật</td><td></td><td>1</td><td></td><td>2</td><td>1</td><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td><td>2</td><td>2</td><td class="ratio">15%</td></tr><tr><td class="left">Sinh sản ở động vật</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td></td><td>3</td><td>2</td><td>1</td><td class="ratio">15%</td></tr><tr><td class="chapter" rowspan="1">4</td><td class="chapter" rowspan="1">Cơ thể là một thể thống nhất</td><td class="left">Mối quan hệ giữa các quá trình sinh lí</td><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td class="ratio">10%</td></tr></tbody><tfoot><tr><td colspan="3">Tổng số câu</td><td>5</td><td>4</td><td>3</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td><td>3</td><td>5</td><td>4</td><td>3</td><td>16</td><td>12</td><td>12</td><td>40</td></tr><tr><td colspan="3">Tổng số điểm</td><td colspan="3">3</td><td colspan="3">2</td><td colspan="3">2</td><td colspan="3">3</td><td>4</td><td>3</td><td>3</td><td>10</td></tr><tr><td colspan="3">Tỉ lệ %</td><td colspan="3">30%</td><td colspan="3">20%</td><td colspan="3">20%</td><td colspan="3">30%</td><td>40%</td><td>30%</td><td>30%</td><td>100%</td></tr></tfoot></table></div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 2. Mã năng lực -->
+        <details class="card no-print">
+            <summary class="card-head">
+                <div>
+                    <h2><span class="num">2</span>Mã hoá biểu hiện năng lực</h2>
+                    <p class="sub">NT – Nhận thức sinh học · TH – Tìm hiểu thế giới sống · VD – Vận dụng kiến thức, kĩ năng</p>
+                </div>
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="card-body">
+                <div class="levels">
+                    <div class="level nb">
+                        <h3><span class="tag">NB</span>Nhận biết</h3>
+                        <ul>
+                            <li><code>NT1</code><span>Nhận biết, kể tên, phát biểu, nêu được các đối tượng, khái niệm, quy luật, quá trình sống.</span></li>
+                            <li><code>NT2</code><span>Trình bày được các đặc điểm, vai trò của các đối tượng và các quá trình sống bằng các hình thức biểu đạt như ngôn ngữ nói, viết, công thức, sơ đồ, biểu đồ.</span></li>
+                        </ul>
+                    </div>
+                    <div class="level th">
+                        <h3><span class="tag">TH</span>Thông hiểu</h3>
+                        <ul>
+                            <li><code>NT3</code><span>Phân loại được các đối tượng, hiện tượng sống theo các tiêu chí khác nhau.</span></li>
+                            <li><code>NT4</code><span>Phân tích được các đặc điểm của một đối tượng, sự vật, quá trình theo logic nhất định.</span></li>
+                            <li><code>NT5</code><span>So sánh, lựa chọn được các đối tượng, khái niệm, các cơ chế, quá trình sống dựa theo các tiêu chí nhất định.</span></li>
+                            <li><code>NT6</code><span>Giải thích được mối quan hệ giữa các sự vật và hiện tượng (nguyên nhân – kết quả, cấu tạo – chức năng, …).</span></li>
+                            <li><code>TH1</code><span>Đề xuất vấn đề liên quan đến thế giới sống: đặt ra được các câu hỏi liên quan đến vấn đề; phân tích được bối cảnh để đề xuất vấn đề; dùng ngôn ngữ của mình biểu đạt được vấn đề đã đề xuất.</span></li>
+                            <li><code>TH2</code><span>Đưa ra phán đoán và xây dựng giả thuyết: phân tích được vấn đề để nêu được phán đoán; xây dựng và phát biểu được giả thuyết nghiên cứu.</span></li>
+                            <li><code>TH3</code><span>Lập kế hoạch thực hiện: xây dựng được khung logic nội dung tìm hiểu; lựa chọn được phương pháp thích hợp (quan sát, thực nghiệm, điều tra, phỏng vấn, hồi cứu tư liệu…); lập được kế hoạch triển khai hoạt động nghiên cứu (gọi chung là thiết kế nghiên cứu).</span></li>
+                            <li><code>VD1</code><span>Giải thích thực tiễn: giải thích, đánh giá được những hiện tượng thường gặp trong tự nhiên hoặc trong đời sống, tác động của chúng đến phát triển bền vững; giải thích, đánh giá, phản biện được một số mô hình công nghệ ở mức độ phù hợp.</span></li>
+                        </ul>
+                    </div>
+                    <div class="level vd">
+                        <h3><span class="tag">VD</span>Vận dụng</h3>
+                        <ul>
+                            <li><code>NT7</code><span>Nhận ra và chỉnh sửa được những điểm sai; đưa ra được những nhận định có tính phê phán (phản biện) liên quan tới chủ đề trong thảo luận.</span></li>
+                            <li><code>NT8</code><span>Tìm được từ khoá, sử dụng được thuật ngữ khoa học, kết nối được thông tin theo logic có ý nghĩa, lập được dàn ý khi đọc và trình bày các văn bản khoa học; sử dụng được các hình thức ngôn ngữ biểu đạt khác nhau.</span></li>
+                            <li><code>TH4</code><span>Thực hiện kế hoạch (vd: thực hiện nghiên cứu): thu thập, lưu trữ được dữ liệu từ kết quả tổng quan, thực nghiệm, điều tra; đánh giá được kết quả dựa trên phân tích, xử lí các dữ liệu bằng các tham số thống kê đơn giản; so sánh được kết quả với giả thuyết, rút ra kết luận và điều chỉnh (nếu cần); đề xuất được ý kiến khuyến nghị vận dụng kết quả nghiên cứu, hoặc vấn đề nghiên cứu tiếp.</span></li>
+                            <li><code>TH5</code><span>Viết, trình bày báo cáo và thảo luận: sử dụng được ngôn ngữ, hình vẽ, sơ đồ, biểu bảng để biểu đạt quá trình và kết quả nghiên cứu; viết được báo cáo nghiên cứu; hợp tác được với đối tác bằng thái độ lắng nghe tích cực và tôn trọng quan điểm, ý kiến đánh giá do người khác đưa ra để tiếp thu tích cực và giải trình, phản biện, bảo vệ kết quả nghiên cứu một cách thuyết phục.</span></li>
+                            <li><code>VD2</code><span>Có hành vi, thái độ thích hợp: đề xuất, thực hiện một số giải pháp để bảo vệ sức khoẻ bản thân, gia đình và cộng đồng; bảo vệ thiên nhiên, môi trường, thích ứng với biến đổi khí hậu, đáp ứng yêu cầu phát triển bền vững.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 3. Chọn câu hỏi -->
+        <section class="card container no-print">
+            <div class="card-head">
+                <div>
+                    <h2><span class="num">3</span>Chọn số câu hỏi theo chủ đề</h2>
+                    <p class="sub">Nhập số câu cho từng ô (0 = không lấy). Bộ đếm ở thanh dưới cùng so sánh với cấu trúc đề chuẩn.</p>
+                </div>
+                <div class="format-pills">
+                    <span class="pill mc">MC · 18 câu · 25% NB – 5% TH – 15% VD</span>
+                    <span class="pill tf">Đúng/Sai · 4 câu · 10% NB – 20% TH – 10% VD</span>
+                    <span class="pill sa">Trả lời ngắn · 6 câu · 5% – 5% – 5% · HSG</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="controls">
+                    <div class="qscroll">
+                        <table class="qtable">
+                            <thead>
+                                <tr class="h1"><th class="topic-h" rowspan="2">Chủ đề</th><th class="g-mc gs" colspan="3">Trắc nghiệm (MC)</th><th class="g-tf gs" colspan="3">Đúng / Sai (TF)</th><th class="g-sa gs" colspan="5">Trả lời ngắn (SA)</th><th class="g-total gs" rowspan="2">Tổng</th></tr>
+                                <tr class="h2">
+                                    <th class="gs">NB</th>
+                                    <th class="">TH</th>
+                                    <th class="">VD</th>
+                                    <th class="gs">NB</th>
+                                    <th class="">TH</th>
+                                    <th class="">VD</th>
+                                    <th class="gs">NB</th>
+                                    <th class="">TH</th>
+                                    <th class="">VD</th>
+                                    <th class="">HSG</th>
+                                    <th class="">KTTT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="group"><th colspan="13"><span>Chương 1 · TĐC và chuyển hoá năng lượng ở thực vật</span></th></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng</span><span class="t-code">KQTDCCHNL</span></td><td class="c-mc gs"><input type="number" id="mcKQTDCCHNL-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcKQTDCCHNL-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcKQTDCCHNL-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfKQTDCCHNL-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfKQTDCCHNL-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfKQTDCCHNL-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saKQTDCCHNL-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQTDCCHNL-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQTDCCHNL-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQTDCCHNL-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQTDCCHNL-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 1. Khái quát về trao đổi chất và chuyển hoá năng lượng" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 2–3. Trao đổi nước và khoáng ở thực vật</span><span class="t-code">TDNVK</span></td><td class="c-mc gs"><input type="number" id="mcTDNVK-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcTDNVK-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcTDNVK-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfTDNVK-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfTDNVK-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfTDNVK-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saTDNVK-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saTDNVK-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saTDNVK-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saTDNVK-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saTDNVK-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 2–3. Trao đổi nước và khoáng ở thực vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 4–5. Quang hợp ở thực vật</span><span class="t-code">QHOTV</span></td><td class="c-mc gs"><input type="number" id="mcQHOTV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 4–5. Quang hợp ở thực vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcQHOTV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 4–5. Quang hợp ở thực vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcQHOTV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 4–5. Quang hợp ở thực vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfQHOTV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 4–5. Quang hợp ở thực vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfQHOTV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 4–5. Quang hợp ở thực vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfQHOTV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 4–5. Quang hợp ở thực vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saQHOTV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 4–5. Quang hợp ở thực vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saQHOTV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 4–5. Quang hợp ở thực vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saQHOTV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 4–5. Quang hợp ở thực vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saQHOTV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 4–5. Quang hợp ở thực vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saQHOTV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 4–5. Quang hợp ở thực vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 6–7. Hô hấp ở thực vật</span><span class="t-code">HHOTV</span></td><td class="c-mc gs"><input type="number" id="mcHHOTV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 6–7. Hô hấp ở thực vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcHHOTV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 6–7. Hô hấp ở thực vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcHHOTV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 6–7. Hô hấp ở thực vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfHHOTV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 6–7. Hô hấp ở thực vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfHHOTV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 6–7. Hô hấp ở thực vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfHHOTV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 6–7. Hô hấp ở thực vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saHHOTV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 6–7. Hô hấp ở thực vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saHHOTV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 6–7. Hô hấp ở thực vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saHHOTV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 6–7. Hô hấp ở thực vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saHHOTV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 6–7. Hô hấp ở thực vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saHHOTV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 6–7. Hô hấp ở thực vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr class="group"><th colspan="13"><span>Chương 1 · TĐC và chuyển hoá năng lượng ở động vật</span></th></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 8. Dinh dưỡng và tiêu hoá ở động vật</span><span class="t-code">DDVTHDV</span></td><td class="c-mc gs"><input type="number" id="mcDDVTHDV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDDVTHDV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDDVTHDV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfDDVTHDV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDDVTHDV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDDVTHDV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saDDVTHDV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saDDVTHDV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saDDVTHDV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saDDVTHDV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saDDVTHDV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 8. Dinh dưỡng và tiêu hoá ở động vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 9. Hô hấp ở động vật</span><span class="t-code">HHODV</span></td><td class="c-mc gs"><input type="number" id="mcHHODV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 9. Hô hấp ở động vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcHHODV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 9. Hô hấp ở động vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcHHODV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 9. Hô hấp ở động vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfHHODV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 9. Hô hấp ở động vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfHHODV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 9. Hô hấp ở động vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfHHODV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 9. Hô hấp ở động vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saHHODV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 9. Hô hấp ở động vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saHHODV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 9. Hô hấp ở động vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saHHODV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 9. Hô hấp ở động vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saHHODV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 9. Hô hấp ở động vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saHHODV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 9. Hô hấp ở động vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 10–11. Tuần hoàn ở động vật</span><span class="t-code">THODV</span></td><td class="c-mc gs"><input type="number" id="mcTHODV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 10–11. Tuần hoàn ở động vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcTHODV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 10–11. Tuần hoàn ở động vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcTHODV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 10–11. Tuần hoàn ở động vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfTHODV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 10–11. Tuần hoàn ở động vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfTHODV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 10–11. Tuần hoàn ở động vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfTHODV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 10–11. Tuần hoàn ở động vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saTHODV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 10–11. Tuần hoàn ở động vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saTHODV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 10–11. Tuần hoàn ở động vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saTHODV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 10–11. Tuần hoàn ở động vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saTHODV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 10–11. Tuần hoàn ở động vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saTHODV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 10–11. Tuần hoàn ở động vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 12. Miễn dịch ở người và động vật</span><span class="t-code">MDONDV</span></td><td class="c-mc gs"><input type="number" id="mcMDONDV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 12. Miễn dịch ở người và động vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcMDONDV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 12. Miễn dịch ở người và động vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcMDONDV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 12. Miễn dịch ở người và động vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfMDONDV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 12. Miễn dịch ở người và động vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfMDONDV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 12. Miễn dịch ở người và động vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfMDONDV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 12. Miễn dịch ở người và động vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saMDONDV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 12. Miễn dịch ở người và động vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saMDONDV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 12. Miễn dịch ở người và động vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saMDONDV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 12. Miễn dịch ở người và động vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saMDONDV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 12. Miễn dịch ở người và động vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saMDONDV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 12. Miễn dịch ở người và động vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 13. Bài tiết và cân bằng nội môi</span><span class="t-code">BTVCBNM</span></td><td class="c-mc gs"><input type="number" id="mcBTVCBNM-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 13. Bài tiết và cân bằng nội môi" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcBTVCBNM-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 13. Bài tiết và cân bằng nội môi" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcBTVCBNM-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 13. Bài tiết và cân bằng nội môi" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfBTVCBNM-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 13. Bài tiết và cân bằng nội môi" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfBTVCBNM-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 13. Bài tiết và cân bằng nội môi" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfBTVCBNM-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 13. Bài tiết và cân bằng nội môi" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saBTVCBNM-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 13. Bài tiết và cân bằng nội môi" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saBTVCBNM-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 13. Bài tiết và cân bằng nội môi" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saBTVCBNM-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 13. Bài tiết và cân bằng nội môi" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saBTVCBNM-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 13. Bài tiết và cân bằng nội môi" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saBTVCBNM-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 13. Bài tiết và cân bằng nội môi" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr class="group"><th colspan="13"><span>Chương 2 · Cảm ứng ở sinh vật</span></th></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 14. Khái quát về cảm ứng ở sinh vật</span><span class="t-code">KQCUOSV</span></td><td class="c-mc gs"><input type="number" id="mcKQCUOSV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 14. Khái quát về cảm ứng ở sinh vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcKQCUOSV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 14. Khái quát về cảm ứng ở sinh vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcKQCUOSV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 14. Khái quát về cảm ứng ở sinh vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfKQCUOSV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 14. Khái quát về cảm ứng ở sinh vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfKQCUOSV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 14. Khái quát về cảm ứng ở sinh vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfKQCUOSV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 14. Khái quát về cảm ứng ở sinh vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saKQCUOSV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 14. Khái quát về cảm ứng ở sinh vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQCUOSV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 14. Khái quát về cảm ứng ở sinh vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQCUOSV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 14. Khái quát về cảm ứng ở sinh vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQCUOSV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 14. Khái quát về cảm ứng ở sinh vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQCUOSV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 14. Khái quát về cảm ứng ở sinh vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 15–16. Cảm ứng ở thực vật</span><span class="t-code">CUOTV</span></td><td class="c-mc gs"><input type="number" id="mcCUOTV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 15–16. Cảm ứng ở thực vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcCUOTV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 15–16. Cảm ứng ở thực vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcCUOTV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 15–16. Cảm ứng ở thực vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfCUOTV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 15–16. Cảm ứng ở thực vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfCUOTV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 15–16. Cảm ứng ở thực vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfCUOTV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 15–16. Cảm ứng ở thực vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saCUOTV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 15–16. Cảm ứng ở thực vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saCUOTV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 15–16. Cảm ứng ở thực vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saCUOTV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 15–16. Cảm ứng ở thực vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saCUOTV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 15–16. Cảm ứng ở thực vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saCUOTV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 15–16. Cảm ứng ở thực vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 17–18. Cảm ứng ở động vật</span><span class="t-code">CUODV</span></td><td class="c-mc gs"><input type="number" id="mcCUODV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 17–18. Cảm ứng ở động vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcCUODV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 17–18. Cảm ứng ở động vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcCUODV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 17–18. Cảm ứng ở động vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfCUODV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 17–18. Cảm ứng ở động vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfCUODV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 17–18. Cảm ứng ở động vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfCUODV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 17–18. Cảm ứng ở động vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saCUODV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 17–18. Cảm ứng ở động vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saCUODV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 17–18. Cảm ứng ở động vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saCUODV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 17–18. Cảm ứng ở động vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saCUODV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 17–18. Cảm ứng ở động vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saCUODV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 17–18. Cảm ứng ở động vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr class="group"><th colspan="13"><span>Chương 3 · Sinh trưởng và phát triển ở sinh vật</span></th></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 19. Khái quát về sinh trưởng và phát triển</span><span class="t-code">KQSTVPT</span></td><td class="c-mc gs"><input type="number" id="mcKQSTVPT-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 19. Khái quát về sinh trưởng và phát triển" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcKQSTVPT-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 19. Khái quát về sinh trưởng và phát triển" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcKQSTVPT-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 19. Khái quát về sinh trưởng và phát triển" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfKQSTVPT-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 19. Khái quát về sinh trưởng và phát triển" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfKQSTVPT-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 19. Khái quát về sinh trưởng và phát triển" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfKQSTVPT-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 19. Khái quát về sinh trưởng và phát triển" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saKQSTVPT-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 19. Khái quát về sinh trưởng và phát triển" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQSTVPT-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 19. Khái quát về sinh trưởng và phát triển" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQSTVPT-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 19. Khái quát về sinh trưởng và phát triển" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQSTVPT-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 19. Khái quát về sinh trưởng và phát triển" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQSTVPT-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 19. Khái quát về sinh trưởng và phát triển" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 20–21. Sinh trưởng và phát triển ở thực vật</span><span class="t-code">STPTOTV</span></td><td class="c-mc gs"><input type="number" id="mcSTPTOTV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTPTOTV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTPTOTV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfSTPTOTV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTPTOTV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTPTOTV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saSTPTOTV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTPTOTV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTPTOTV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTPTOTV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTPTOTV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 20–21. Sinh trưởng và phát triển ở thực vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 22–23. Sinh trưởng và phát triển ở động vật</span><span class="t-code">STPTDV</span></td><td class="c-mc gs"><input type="number" id="mcSTPTDV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTPTDV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTPTDV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfSTPTDV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTPTDV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTPTDV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saSTPTDV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTPTDV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTPTDV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTPTDV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTPTDV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 22–23. Sinh trưởng và phát triển ở động vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr class="group"><th colspan="13"><span>Chương 4 · Sinh sản ở sinh vật</span></th></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 24. Khái quát về sinh sản ở sinh vật</span><span class="t-code">KQSSSV</span></td><td class="c-mc gs"><input type="number" id="mcKQSSSV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 24. Khái quát về sinh sản ở sinh vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcKQSSSV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 24. Khái quát về sinh sản ở sinh vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcKQSSSV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 24. Khái quát về sinh sản ở sinh vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfKQSSSV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 24. Khái quát về sinh sản ở sinh vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfKQSSSV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 24. Khái quát về sinh sản ở sinh vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfKQSSSV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 24. Khái quát về sinh sản ở sinh vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saKQSSSV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 24. Khái quát về sinh sản ở sinh vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQSSSV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 24. Khái quát về sinh sản ở sinh vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQSSSV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 24. Khái quát về sinh sản ở sinh vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQSSSV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 24. Khái quát về sinh sản ở sinh vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saKQSSSV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 24. Khái quát về sinh sản ở sinh vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 25–26. Sinh sản ở thực vật</span><span class="t-code">SSOTV</span></td><td class="c-mc gs"><input type="number" id="mcSSOTV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 25–26. Sinh sản ở thực vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSSOTV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 25–26. Sinh sản ở thực vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSSOTV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 25–26. Sinh sản ở thực vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfSSOTV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 25–26. Sinh sản ở thực vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSSOTV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 25–26. Sinh sản ở thực vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSSOTV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 25–26. Sinh sản ở thực vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saSSOTV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 25–26. Sinh sản ở thực vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saSSOTV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 25–26. Sinh sản ở thực vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saSSOTV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 25–26. Sinh sản ở thực vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saSSOTV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 25–26. Sinh sản ở thực vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saSSOTV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 25–26. Sinh sản ở thực vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 27. Sinh sản ở động vật</span><span class="t-code">SSODV</span></td><td class="c-mc gs"><input type="number" id="mcSSODV-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 27. Sinh sản ở động vật" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSSODV-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 27. Sinh sản ở động vật" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSSODV-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 27. Sinh sản ở động vật" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfSSODV-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 27. Sinh sản ở động vật" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSSODV-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 27. Sinh sản ở động vật" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSSODV-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 27. Sinh sản ở động vật" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saSSODV-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 27. Sinh sản ở động vật" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saSSODV-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 27. Sinh sản ở động vật" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saSSODV-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 27. Sinh sản ở động vật" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saSSODV-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 27. Sinh sản ở động vật" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saSSODV-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 27. Sinh sản ở động vật" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                                <tr class="group"><th colspan="13"><span>Chương 5 · Cơ thể là một thể thống nhất</span></th></tr>
+                                <tr data-row=""><td class="topic"><span class="t-name">Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể</span><span class="t-code">MQHCQT</span></td><td class="c-mc gs"><input type="number" id="mcMQHCQT-l1" min="0" max="400" value="0" aria-label="MC NB – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcMQHCQT-l2" min="0" max="400" value="0" aria-label="MC TH – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcMQHCQT-l3" min="0" max="400" value="0" aria-label="MC VD – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfMQHCQT-l1" min="0" max="400" value="0" aria-label="TF NB – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfMQHCQT-l2" min="0" max="400" value="0" aria-label="TF TH – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfMQHCQT-l3" min="0" max="400" value="0" aria-label="TF VD – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saMQHCQT-l1" min="0" max="400" value="0" aria-label="SA NB – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saMQHCQT-l2" min="0" max="400" value="0" aria-label="SA TH – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saMQHCQT-l3" min="0" max="400" value="0" aria-label="SA VD – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saMQHCQT-l4" min="0" max="400" value="0" aria-label="SA HSG – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saMQHCQT-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="hint"><b>Mẹo:</b> bấm vào ô là chọn sẵn số cũ để gõ đè; dùng phím <b>Tab</b> để chuyển ô, <b>↑ / ↓</b> để tăng giảm.</p>
+            </div>
+        </section>
+
+        <div class="error" id="error-message"></div>
+
+        <!-- 4. Đề đã tạo -->
+        <section class="card" id="output">
+            <div class="card-head">
+                <div>
+                    <h2><span class="num">4</span>Đề kiểm tra</h2>
+                    <p class="sub">Xem trước đề và đáp án trước khi xuất file Word</p>
+                </div>
+                <div class="output-actions">
+                    <button type="button" class="btn secondary" onclick="exportToWord()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+                        Xuất file Word
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="output-empty">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+                    <div>Chưa có đề. Chọn số câu ở mục 3 rồi bấm <b>Tạo đề kiểm tra</b>.</div>
+                </div>
+                <div class="paper-holder">
+                    <div class="paper" id="paper" hidden="">
+                        <div class="exam" id="exam-content"></div>
+                        <div class="answers" id="answers-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Thanh thao tác cố định -->
+    <div class="action-bar">
+        <div class="wrap bar-inner">
+            <div class="counters">
+                <span class="counter" data-sum="mc" title="Trắc nghiệm nhiều lựa chọn" data-state="empty"><span class="dot"></span>MC <b>0</b>/18</span>
+                <span class="counter" data-sum="tf" title="Đúng – Sai" data-state="empty"><span class="dot"></span>Đ/S <b>0</b>/4</span>
+                <span class="counter" data-sum="sa" title="Trả lời ngắn" data-state="empty"><span class="dot"></span>TLN <b>0</b>/6</span>
+                <div class="total">Tổng số câu hỏi: <span id="total-questions">0</span></div>
+            </div>
+            <div class="buttons">
+                <button type="button" class="btn ghost" id="btn-reset">Đặt lại</button>
+                <button type="button" class="btn secondary" onclick="exportToWord()">Xuất file Word</button>
+                <button type="button" class="btn primary" onclick="generateExam()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>
+                    Tạo đề kiểm tra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./NGÂN HÀNG CÂU HỎI 11_files/nganhangdesinh11.js"></script>
+
+    <!-- =====================================================================
+         BỔ SUNG: ảnh vừa khổ A4 + căn giữa, phương án chia 4 / 2 / 1 cột
+         Đoạn này chạy SAU nganhangdesinh11.js nên tự thay thế hàm
+         exportToWord() cũ và bổ sung cho generateExam() — không cần sửa file .js
+         ===================================================================== -->
+    <script>
+        (function () {
+            // ===== Cấu hình =====
+            const WORD_MAX_IMG_W = 600;  // px ≈ 15,9 cm, vừa vùng in A4 (21 cm − 2 lề × 2 cm)
+            const WORD_MAX_IMG_H = 600;  // px, tránh ảnh quá cao chiếm cả trang
+            const OPT_4COL_MAX = 20;     // phương án dài nhất ≤ 20 ký tự → 4 cột
+            const OPT_2COL_MAX = 42;     // phương án dài nhất ≤ 42 ký tự → 2 cột; dài hơn → 1 cột
+
+            // Tạo mảng rỗng cho các chủ đề/mức chưa có câu hỏi để nút "Tạo đề" không bị lỗi
+            function ensureBank() {
+                if (typeof questionBank === 'undefined') return;
+                document.querySelectorAll('.controls input[type="number"]').forEach(inp => {
+                    const [key, lv] = inp.id.split('-l');
+                    if (!questionBank[key]) questionBank[key] = {};
+                    if (!questionBank[key]['level' + lv]) questionBank[key]['level' + lv] = [];
+                });
+            }
+            ensureBank();
+
+            // Chia các phương án trắc nghiệm thành 4 / 2 / 1 cột tùy độ dài
+            function layoutOptions(root) {
+                root.querySelectorAll('[class$="-options"]').forEach(box => {
+                    const opts = Array.from(box.children).map(o => {
+                        const inner = o.querySelector('div') || o;
+                        return { html: inner.innerHTML.trim(), len: inner.textContent.trim().length };
+                    });
+                    if (!opts.length) return;
+
+                    const maxLen = Math.max(...opts.map(o => o.len));
+                    const cols = maxLen <= OPT_4COL_MAX ? 4 : (maxLen <= OPT_2COL_MAX ? 2 : 1);
+
+                    let html;
+                    if (cols === 1) {
+                        html = opts.map(o => `<p style="margin:2pt 0 2pt 0">${o.html}</p>`).join('');
+                    } else {
+                        const w = Math.floor(100 / cols);
+                        html = '<table class="opt-table" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;border:none">';
+                        for (let i = 0; i < opts.length; i += cols) {
+                            html += '<tr>';
+                            for (let j = i; j < i + cols; j++) {
+                                html += `<td width="${w}%" valign="top" style="width:${w}%;border:none;padding:2pt 4pt 2pt 0">${opts[j] ? opts[j].html : ''}</td>`;
+                            }
+                            html += '</tr>';
+                        }
+                        html += '</table>';
+                    }
+                    const wrap = document.createElement('div');
+                    wrap.className = 'options-layout';
+                    wrap.innerHTML = html;
+                    box.replaceWith(wrap);
+                });
+            }
+
+            // Đọc ảnh → base64 + kích thước gốc (ảnh lỗi trả về null, không treo)
+            function imageToBase64(src) {
+                return new Promise(resolve => {
+                    const im = new Image();
+                    im.onload = () => {
+                        const w = im.naturalWidth, h = im.naturalHeight;
+                        try {
+                            const c = document.createElement('canvas');
+                            c.width = w; c.height = h;
+                            c.getContext('2d').drawImage(im, 0, 0);
+                            resolve({ data: c.toDataURL('image/png'), w, h });
+                        } catch (e) {
+                            resolve({ data: src, w, h }); // ảnh khác nguồn: giữ đường dẫn gốc
+                        }
+                    };
+                    im.onerror = () => resolve(null);
+                    im.src = src;
+                });
+            }
+
+            // Thu nhỏ ảnh vừa trang A4 (giữ tỉ lệ) và căn giữa
+            async function fitImagesForWord(root) {
+                const imgs = Array.from(root.querySelectorAll('img'));
+                for (const img of imgs) {
+                    const info = await imageToBase64(img.src);
+                    if (!info || !info.w) { img.remove(); continue; }
+                    const ratio = Math.min(1, WORD_MAX_IMG_W / info.w, WORD_MAX_IMG_H / info.h);
+                    const w = Math.round(info.w * ratio), h = Math.round(info.h * ratio);
+
+                    const p = document.createElement('p');
+                    p.setAttribute('align', 'center');
+                    p.style.cssText = 'text-align:center;margin:6pt 0';
+                    p.innerHTML = `<img src="${info.data}" width="${w}" height="${h}" style="width:${w}px;height:${h}px">`;
+                    img.replaceWith(p);
+                }
+            }
+
+            // Bổ sung cho generateExam(): sau khi tạo đề, chia cột phương án để xem trước
+            const originalGenerateExam = window.generateExam;
+            window.generateExam = function () {
+                ensureBank();
+                const result = originalGenerateExam.apply(this, arguments);
+                const exam = document.getElementById('exam-content');
+                if (exam) layoutOptions(exam);
+                return result;
+            };
+
+            // Thay thế hoàn toàn exportToWord() cũ
+            window.exportToWord = async function () {
+                const examEl = document.getElementById('exam-content');
+                if (!examEl || !examEl.innerHTML.trim()) {
+                    alert('Hãy bấm "Tạo đề kiểm tra" trước khi xuất file.');
+                    return;
+                }
+
+                const clone = examEl.cloneNode(true);
+                layoutOptions(clone);            // phòng trường hợp chưa chia cột
+                await fitImagesForWord(clone);   // ảnh vừa khổ A4, căn giữa
+
+                const answersContent = document.getElementById('answers-content').innerHTML;
+
+                const html = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:w="urn:schemas-microsoft-com:office:word"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<style>
+                    @page Section1 { size: 21cm 29.7cm; margin: 2cm 2cm 2cm 2cm; }
+                    div.Section1 { page: Section1; }
+                    body { font-family: Cambria, 'Times New Roman', serif; font-size: 12pt; text-align: justify; }
+                    .question { margin-bottom: 10pt; page-break-inside: avoid; }
+                    .question p { margin: 2pt 0; }
+                    table.opt-table td { border: none; vertical-align: top; }
+</style>
+</head>
+<body>
+<div class="Section1">
+                    ${clone.innerHTML}
+                    <div class="answers">${answersContent}</div>
+</div>
+</body>
+</html>`;
+
+                const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.href = url;
+                link.download = 'de-kiem-tra.doc';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            };
+        })();
+    </script>
+
+    <!-- ===================== ĐIỀU KHIỂN GIAO DIỆN ===================== -->
+    <script>
+        (function () {
+            // --- Tabs ma trận ---
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tab.dataset.tab));
+                });
+            });
+
+            // --- Bộ đếm số câu ---
+            const inputs = Array.from(document.querySelectorAll('.controls input[type="number"]'));
+            const targets = { mc: 18, tf: 4, sa: 6 };
+            const num = i => { const v = parseInt(i.value, 10); return isNaN(v) || v < 0 ? 0 : v; };
+
+            function refresh() {
+                const sums = { mc: 0, tf: 0, sa: 0 };
+                inputs.forEach(i => {
+                    const v = num(i);
+                    sums[i.id.slice(0, 2)] += v;
+                    i.classList.toggle('is-zero', v === 0);
+                });
+                document.querySelectorAll('tr[data-row]').forEach(tr => {
+                    let s = 0;
+                    tr.querySelectorAll('input').forEach(i => s += num(i));
+                    tr.querySelector('.row-total').textContent = s || '–';
+                    tr.classList.toggle('has-value', s > 0);
+                });
+                Object.keys(targets).forEach(k => {
+                    const el = document.querySelector(`[data-sum="${k}"]`);
+                    el.querySelector('b').textContent = sums[k];
+                    el.dataset.state = sums[k] === 0 ? 'empty'
+                        : sums[k] === targets[k] ? 'ok'
+                            : sums[k] > targets[k] ? 'over' : 'under';
+                });
+                document.getElementById('total-questions').textContent = sums.mc + sums.tf + sums.sa;
+            }
+
+            inputs.forEach(i => {
+                i.addEventListener('input', refresh);
+                i.addEventListener('change', refresh);
+                i.addEventListener('focus', () => i.select());
+            });
+
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                if (!confirm('Đặt toàn bộ số câu về 0?')) return;
+                inputs.forEach(i => {
+                    i.value = 0;
+                    i.dispatchEvent(new Event('input', { bubbles: true }));
+                    i.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+                refresh();
+            });
+
+            // --- Khu vực đề: hiện khi có nội dung ---
+            const exam = document.getElementById('exam-content');
+            const answers = document.getElementById('answers-content');
+            const output = document.getElementById('output');
+            const paper = document.getElementById('paper');
+            function updateOutput() {
+                const has = !!(exam.innerHTML.trim() || answers.innerHTML.trim());
+                output.classList.toggle('has-content', has);
+                paper.hidden = !has;
+            }
+            new MutationObserver(updateOutput).observe(exam, { childList: true, subtree: true, characterData: true });
+            new MutationObserver(updateOutput).observe(answers, { childList: true, subtree: true, characterData: true });
+
+            // Sau khi tạo đề: cuộn tới phần xem trước
+            const prevGenerate = window.generateExam;
+            window.generateExam = function () {
+                const r = prevGenerate.apply(this, arguments);
+                updateOutput();
+                if (exam.innerHTML.trim()) setTimeout(() => output.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+                return r;
+            };
+
+            refresh();
+            updateOutput();
+        })();
+    </script>
+
+</body></html>

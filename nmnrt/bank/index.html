@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ngân hàng câu hỏi nguồn · NMNRT</title>
+<link rel="icon" href="../assets/rice-32.png">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.bank-wrap{max-width:1120px;margin:auto;padding:24px 18px 64px}.bank-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}.bank-head h1{margin:4px 0 8px}.bank-tools{display:grid;grid-template-columns:minmax(200px,1fr) repeat(3,minmax(130px,180px));gap:10px;margin:18px 0}.bank-tools input,.bank-tools select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line,#888);border-radius:10px;background:var(--panel,#fff);color:inherit}.bank-note{padding:12px 14px;border:1px solid var(--line,#888);border-left:4px solid #d59b39;border-radius:10px;margin:14px 0}.bank-card{border:1px solid var(--line,#888);border-radius:14px;padding:16px;margin:12px 0;background:var(--panel,transparent)}.bank-meta{font-size:.82rem;opacity:.72;margin-bottom:8px}.bank-q{font-weight:650;line-height:1.55;white-space:pre-wrap}.bank-options{padding-left:24px;line-height:1.55}.bank-options li{padding:3px 0}.bank-card details{margin-top:12px;border-top:1px solid var(--line,#888);padding-top:10px}.bank-answer{white-space:pre-wrap;line-height:1.55}.bank-statements{padding-left:22px}.bank-image{font-size:.86rem;opacity:.75;overflow-wrap:anywhere}.bank-pager{display:flex;gap:12px;justify-content:center;align-items:center;margin:24px 0}.bank-pager button,.bank-back{border:1px solid var(--line,#888);border-radius:9px;padding:9px 13px;background:var(--panel,transparent);color:inherit;cursor:pointer}.bank-pager button:disabled{opacity:.4;cursor:not-allowed}.bank-empty{padding:30px;text-align:center;opacity:.7}.bank-count{font-size:.9rem;opacity:.75}.bank-label{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.7}.bank-source{font-size:.82rem;opacity:.7}.bank-card summary{cursor:pointer;font-weight:600}.bank-card details[open] summary{margin-bottom:8px}
+@media(max-width:700px){.bank-tools{grid-template-columns:1fr 1fr}.bank-tools input{grid-column:1/-1}.bank-wrap{padding:16px 12px 40px}}
+</style>
+</head>
+<body>
+<main class="bank-wrap">
+<div class="bank-head"><div><div class="bank-label">NMNRT · TƯ LIỆU ĐỐI CHIẾU</div><h1>Ngân hàng câu hỏi nguồn</h1><p>Tra cứu bản ghi gốc lớp 10, 11 và 12.</p></div><a class="bank-back" href="../index.html">← Quay lại NMNRT</a></div>
+<div class="bank-note"><strong>Lưu ý về đáp án:</strong> Đây là bản ghi nguyên gốc để tra cứu. Khóa đáp án được hiển thị đúng như dữ liệu nguồn, chưa được NMNRT xác minh. Trang này không chấm điểm và không thay đổi tiến độ ôn tập. Câu có hình có thể chỉ lưu đường dẫn ảnh từ website nguồn.</div>
+<div class="bank-tools">
+<input id="search" type="search" placeholder="Tìm nội dung, mã câu, đáp án hoặc từ khóa…" autocomplete="off" aria-label="Tìm câu hỏi">
+<select id="grade"><option value="all">Tất cả các lớp</option><option value="10">Lớp 10</option><option value="11">Lớp 11</option><option value="12">Lớp 12</option></select>
+<select id="kind"><option value="all">Tất cả dạng câu</option><option value="mcq">Trắc nghiệm</option><option value="tf">Đúng / sai</option><option value="written">Tự luận / trả lời ngắn</option></select>
+<select id="level"><option value="all">Tất cả mức nguồn</option><option value="level1">Mức 1</option><option value="level2">Mức 2</option><option value="level3">Mức 3</option><option value="level4">Mức 4</option><option value="level5">Mức 5</option></select>
+</div>
+<div class="bank-count" id="count" aria-live="polite">Đang tải ngân hàng…</div>
+<div id="results"></div>
+<div class="bank-pager"><button id="prev">← Trước</button><span id="page">1 / 1</span><button id="next">Tiếp →</button></div>
+<p class="bank-source">Nguồn: ba tệp questionbank10/11/12 do người dùng cung cấp. Giữ nguyên nội dung, khóa gốc và cấu trúc câu; chưa biên tập hoặc chứng nhận đáp án.</p>
+</main>
+<script src="bank.js"></script>
+</body></html>

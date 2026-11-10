@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)https://nhantri.top/nganhangde/nhdsinh12.html -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGÂN HÀNG CÂU HỎI</title>
+    <link rel="stylesheet" href="./NGÂN HÀNG CÂU HỎI 12_files/loccauhoi.css">
+    <link rel="stylesheet" href="./NGÂN HÀNG CÂU HỎI 12_files/katex.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./NGÂN HÀNG CÂU HỎI 12_files/css2" rel="stylesheet">
+    <script src="./NGÂN HÀNG CÂU HỎI 12_files/katex.min.js"></script>
+    <script src="./NGÂN HÀNG CÂU HỎI 12_files/auto-render.min.js"></script>
+
+    <script>
+        // Hàm render LaTeX
+        function renderMath(element) {
+            renderMathInElement(element, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false }
+                ],
+                throwOnError: false
+            });
+        }
+
+        // Theo dõi thay đổi DOM
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                mutation.addedNodes.forEach((node) => {
+                    if (node.nodeType === 1) {
+                        renderMath(node);
+                    }
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            observer.observe(document.body, { childList: true, subtree: true });
+            renderMath(document.body);
+        });
+    </script>
+
+    <!-- ===================== GIAO DIỆN MỚI ===================== -->
+    <style>
+        :root {
+            --bg: #f3f6f5;
+            --card: #ffffff;
+            --ink: #15302a;
+            --muted: #5d716c;
+            --line: #e1e9e6;
+            --soft: #f6faf9;
+            --brand: #0f766e;
+            --brand-2: #14b8a6;
+            --brand-soft: #e6f6f3;
+            --mc: #2563eb; --mc-bg: #eef4ff; --mc-line: #bfd3fe;
+            --tf: #c2610c; --tf-bg: #fff6e8; --tf-line: #f8d39b;
+            --sa: #7c3aed; --sa-bg: #f4f0ff; --sa-line: #d6c6fd;
+            --ok: #15803d; --warn: #b45309; --bad: #dc2626;
+            --radius: 16px;
+            --shadow: 0 1px 2px rgba(16, 40, 35, .05), 0 10px 30px rgba(16, 40, 35, .07);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            padding: 0 0 120px;
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--ink);
+            background: var(--bg);
+            max-width: none;
+        }
+
+        .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+        /* ---------- Đăng nhập ---------- */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: radial-gradient(circle at 30% 20%, rgba(20, 184, 166, .35), transparent 55%),
+                        rgba(8, 28, 24, .72);
+            backdrop-filter: blur(6px);
+        }
+        .overlay .login-box {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(380px, calc(100% - 32px));
+            margin: 0;
+            padding: 32px 28px 26px;
+            background: #fff;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
+            text-align: left;
+        }
+        .overlay .login-box h2 { margin: 0 0 4px; font-size: 22px; color: var(--ink); text-align: left; }
+        .overlay .login-box h2::after {
+            content: "Ngân hàng câu hỏi Sinh học 12";
+            display: block; margin-top: 2px;
+            font-size: 13px; font-weight: 500; color: var(--muted);
+        }
+        .overlay .login-box form { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+        .overlay .login-box label { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 6px; }
+        .overlay .login-box input {
+            width: 100%; height: 44px; padding: 0 14px; margin: 0;
+            font: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--soft);
+        }
+        .overlay .login-box input:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(20, 184, 166, .2); background: #fff; }
+        .overlay .login-box button {
+            margin-top: 16px; height: 46px; border: 0; border-radius: 10px; cursor: pointer;
+            font: inherit; font-weight: 600; color: #fff;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        }
+        .overlay .login-box #error { margin: 12px 0 0; font-size: 14px; }
+
+        /* ---------- Header ---------- */
+        .app-header {
+            background: linear-gradient(120deg, #0b5a54 0%, #0f766e 45%, #14b8a6 100%);
+            color: #fff;
+            padding: 30px 0 70px;
+            position: relative;
+            overflow: hidden;
+        }
+        .app-header::after {
+            content: ""; position: absolute; right: -80px; top: -120px;
+            width: 380px; height: 380px; border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+        }
+        .brand { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+        .brand-icon {
+            width: 54px; height: 54px; flex: none; border-radius: 14px;
+            display: grid; place-items: center;
+            background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .25);
+        }
+        .brand h1 { margin: 0; font-size: 26px; letter-spacing: .3px; color: #fff; text-align: left; }
+        .brand p { margin: 2px 0 0; opacity: .85; font-size: 14px; }
+
+        main.wrap { margin-top: -46px; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 20px; }
+
+        /* ---------- Card ---------- */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(225, 233, 230, .7);
+        }
+        .card-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            padding: 18px 22px;
+        }
+        .card-head h2 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 10px; text-align: left; }
+        .card-head h2 .num {
+            width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+            background: var(--brand-soft); color: var(--brand); font-size: 14px;
+        }
+        .card-head .sub { margin: 2px 0 0 38px; font-size: 13px; color: var(--muted); }
+        .card-body { padding: 0 22px 22px; }
+
+        details.card > summary { list-style: none; cursor: pointer; }
+        details.card > summary::-webkit-details-marker { display: none; }
+        details.card > summary .chev { transition: transform .2s; color: var(--muted); }
+        details.card[open] > summary .chev { transform: rotate(180deg); }
+
+        /* ---------- Tabs ---------- */
+        .tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; flex-wrap: wrap; }
+        .tab {
+            border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500;
+            padding: 8px 14px; border-radius: 9px; color: var(--muted); margin: 0;
+        }
+        .tab:hover { color: var(--ink); }
+        .tab.active { background: #fff; color: var(--brand); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fade .2s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+        .panel-title { margin: 16px 0 10px; font-size: 14px; font-weight: 600; color: var(--brand); text-transform: uppercase; letter-spacing: .4px; }
+
+        /* ---------- Bảng ma trận ---------- */
+        .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+        table.mtable { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0; background: #fff; }
+        table.mtable th, table.mtable td {
+            border: 1px solid var(--line); padding: 7px 8px; text-align: center; vertical-align: middle; color: var(--ink);
+        }
+        table.mtable tr > :first-child { border-left: 0; }
+        table.mtable tr > :last-child { border-right: 0; }
+        table.mtable thead tr:first-child > * { border-top: 0; }
+        table.mtable tbody tr:last-child > *, table.mtable tfoot tr:last-child > * { border-bottom: 0; }
+        table.mtable thead th { background: #eef5f3; font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+        table.mtable td.left { text-align: left; min-width: 200px; }
+        table.mtable td.chapter { font-weight: 600; background: var(--soft); }
+        table.mtable td.ratio { font-weight: 600; color: var(--brand); white-space: nowrap; }
+        table.mtable tbody tr:hover td { background: #f9fcfb; }
+        table.mtable tfoot td, table.mtable tfoot th, table.mtable tr.sum td { background: var(--brand-soft); font-weight: 600; }
+        table.mtable td:empty::after { content: "·"; color: #c7d3cf; }
+
+        /* ---------- Mã năng lực ---------- */
+        .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .level { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--soft); }
+        .level h3 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 8px; text-align: left; }
+        .level h3 .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; color: #fff; }
+        .level.nb h3 .tag { background: #0ea5e9; }
+        .level.th h3 .tag { background: #f59e0b; }
+        .level.vd h3 .tag { background: #e11d48; }
+        .level ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .level li { font-size: 13.5px; text-align: justify; display: grid; grid-template-columns: 44px 1fr; gap: 8px; }
+        .level li code {
+            font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--brand);
+            background: #fff; border: 1px solid var(--line); border-radius: 6px; text-align: center; height: fit-content; padding: 1px 0;
+        }
+
+        /* ---------- Bảng chọn câu hỏi ---------- */
+        .format-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .pill { font-size: 12.5px; font-weight: 500; padding: 5px 10px; border-radius: 99px; border: 1px solid; }
+        .pill.mc { color: var(--mc); background: var(--mc-bg); border-color: var(--mc-line); }
+        .pill.tf { color: var(--tf); background: var(--tf-bg); border-color: var(--tf-line); }
+        .pill.sa { color: var(--sa); background: var(--sa-bg); border-color: var(--sa-line); }
+
+        .controls { display: block; padding: 0; margin: 0; background: none; box-shadow: none; }
+        .qscroll { max-height: 72vh; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+        table.qtable { width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 0; font-size: 13.5px; margin: 0; }
+        table.qtable th, table.qtable td {
+            border: 0; border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: center; background: #fff; color: var(--ink);
+        }
+        table.qtable thead th { position: sticky; z-index: 3; font-weight: 600; }
+        table.qtable thead tr.h1 th { top: 0; height: 42px; font-size: 13px; }
+        table.qtable thead tr.h2 th { top: 42px; font-size: 11.5px; letter-spacing: .3px; color: var(--muted); background: #fbfdfc; }
+        table.qtable th.g-mc { background: var(--mc-bg); color: var(--mc); box-shadow: inset 0 3px 0 var(--mc); }
+        table.qtable th.g-tf { background: var(--tf-bg); color: var(--tf); box-shadow: inset 0 3px 0 #f59e0b; }
+        table.qtable th.g-sa { background: var(--sa-bg); color: var(--sa); box-shadow: inset 0 3px 0 var(--sa); }
+        table.qtable th.g-total { background: var(--brand-soft); color: var(--brand); box-shadow: inset 0 3px 0 var(--brand); }
+        table.qtable .gs { border-left: 1px solid var(--line); }
+
+        table.qtable th.topic-h, table.qtable td.topic { position: sticky; left: 0; text-align: left; z-index: 2; }
+        table.qtable thead th.topic-h { z-index: 4; background: #fbfdfc; padding-left: 14px; color: var(--muted); font-size: 12px; }
+        table.qtable td.topic { padding: 6px 12px 6px 14px; min-width: 250px; border-right: 1px solid var(--line); }
+        .t-name { display: block; font-weight: 500; line-height: 1.3; }
+        .t-code { display: block; font-size: 11px; color: var(--muted); letter-spacing: .3px; }
+
+        table.qtable tr.group th {
+            text-align: left; padding: 9px 14px; font-size: 12px; text-transform: uppercase; letter-spacing: .6px;
+            color: var(--brand); background: #eef6f4; border-bottom: 1px solid var(--line);
+        }
+        table.qtable tr.group th span { position: sticky; left: 14px; }
+
+        table.qtable tbody tr[data-row]:hover td { background: #f8fbfa; }
+        table.qtable tr.has-value td.topic { box-shadow: inset 3px 0 0 var(--brand-2); }
+        table.qtable tr.has-value .t-name { color: var(--brand); font-weight: 600; }
+        table.qtable td.row-total { font-weight: 700; color: var(--brand); min-width: 54px; }
+        table.qtable tr:not(.has-value) td.row-total { color: #c2cfcb; font-weight: 500; }
+
+        table.qtable input[type=number] {
+            width: 42px; height: 32px; margin: 0; padding: 0;
+            border: 1px solid var(--line); border-radius: 8px;
+            font: inherit; font-weight: 600; text-align: center; color: var(--ink); background: #fff;
+            -moz-appearance: textfield; appearance: textfield;
+            transition: border-color .15s, box-shadow .15s, background .15s;
+        }
+        table.qtable input::-webkit-outer-spin-button,
+        table.qtable input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        table.qtable input.is-zero { color: #a8b7b3; background: var(--soft); font-weight: 500; }
+        table.qtable input:hover { border-color: #b9cbc6; }
+        table.qtable input:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(20, 184, 166, .22); background: #fff; color: var(--ink); }
+        table.qtable td.c-mc input:not(.is-zero) { background: var(--mc-bg); border-color: var(--mc-line); color: var(--mc); }
+        table.qtable td.c-tf input:not(.is-zero) { background: var(--tf-bg); border-color: var(--tf-line); color: var(--tf); }
+        table.qtable td.c-sa input:not(.is-zero) { background: var(--sa-bg); border-color: var(--sa-line); color: var(--sa); }
+
+        .hint { margin: 12px 2px 0; font-size: 13px; color: var(--muted); }
+        .hint b { color: var(--ink); }
+
+        /* ---------- Lỗi ---------- */
+        .error {
+            margin: 0; padding: 12px 16px; border-radius: 12px; text-align: left;
+            background: #fef2f2; border: 1px solid #fecaca; color: var(--bad); font-weight: 500;
+        }
+        .error:empty { display: none; }
+
+        /* ---------- Thanh thao tác ---------- */
+        .action-bar {
+            position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+            background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px);
+            border-top: 1px solid var(--line); box-shadow: 0 -8px 30px rgba(16, 40, 35, .08);
+        }
+        .bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 20px; flex-wrap: wrap; }
+        .counters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .counter {
+            display: inline-flex; align-items: center; gap: 7px; font-size: 13px; padding: 6px 11px;
+            border-radius: 99px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+        }
+        .counter b { color: var(--ink); font-size: 14px; }
+        .counter .dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5d2; }
+        .counter[data-state="under"] .dot { background: #f59e0b; }
+        .counter[data-state="ok"] { border-color: #bbf7d0; background: #f0fdf4; }
+        .counter[data-state="ok"] .dot { background: var(--ok); }
+        .counter[data-state="over"] { border-color: #fecaca; background: #fef2f2; }
+        .counter[data-state="over"] .dot { background: var(--bad); }
+        .action-bar .total {
+            margin: 0 0 0 6px; padding: 0; font-size: 14px; font-weight: 500; color: var(--muted); background: none; border: 0;
+        }
+        .action-bar .total #total-questions {
+            display: inline-block; min-width: 34px; margin-left: 4px; padding: 3px 10px; border-radius: 99px;
+            font-weight: 700; color: #fff; text-align: center; background: var(--brand);
+        }
+        .action-bar .buttons { display: flex; gap: 8px; margin: 0; padding: 0; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; margin: 0;
+            font: inherit; font-size: 14px; font-weight: 600; border-radius: 11px; cursor: pointer;
+            border: 1px solid transparent; transition: transform .1s, box-shadow .15s, background .15s;
+        }
+        .btn:active { transform: translateY(1px); }
+        .btn.primary { color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 6px 16px rgba(15, 118, 110, .28); }
+        .btn.primary:hover { box-shadow: 0 8px 22px rgba(15, 118, 110, .38); }
+        .btn.secondary { color: var(--brand); background: var(--brand-soft); border-color: #bfe6df; }
+        .btn.secondary:hover { background: #d8f1ec; }
+        .btn.ghost { color: var(--muted); background: transparent; border-color: var(--line); }
+        .btn.ghost:hover { color: var(--bad); border-color: #fecaca; background: #fef2f2; }
+
+        /* ---------- Kết quả đề ---------- */
+        .output-empty { text-align: center; padding: 34px 20px; color: var(--muted); font-size: 14px; }
+        .output-empty svg { opacity: .5; margin-bottom: 8px; }
+        #output.has-content .output-empty { display: none; }
+        #output:not(.has-content) .output-actions { display: none; }
+
+        .paper {
+            max-width: 860px; margin: 0 auto; padding: 40px 48px;
+            background: #fff; border: 1px solid var(--line); border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(16, 40, 35, .06);
+            font-family: Cambria, 'Times New Roman', serif; font-size: 16px; line-height: 1.6; text-align: justify;
+        }
+        .exam, .answers { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+        .exam:empty, .answers:empty { display: none; }
+        .answers:not(:empty) { margin-top: 28px; padding-top: 22px; border-top: 2px dashed var(--line); }
+        .paper img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
+        .paper .question { margin-bottom: 14px; }
+        .paper table.opt-table { width: 100%; border-collapse: collapse; margin: 2px 0; }
+        .paper table.opt-table td { border: none; padding: 2px 6px 2px 0; vertical-align: top; }
+        .paper table:not(.opt-table) { border-collapse: collapse; }
+        .paper table:not(.opt-table) td, .paper table:not(.opt-table) th { border: 1px solid #ccc; padding: 4px 8px; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .levels { grid-template-columns: 1fr; }
+            .paper { padding: 24px 18px; }
+        }
+        @media (max-width: 640px) {
+            .wrap { padding: 0 12px; }
+            .brand h1 { font-size: 20px; }
+            .card-head, .card-body { padding-left: 14px; padding-right: 14px; }
+            .card-head .sub { margin-left: 0; }
+            table.qtable td.topic { min-width: 170px; }
+            .bar-inner { padding: 10px 12px; }
+            .btn { height: 38px; padding: 0 12px; font-size: 13px; }
+            body { padding-bottom: 170px; }
+        }
+
+        /* ---------- In ---------- */
+        @media print {
+            body { background: #fff; padding: 0; }
+            .app-header, .action-bar, .no-print, .overlay, #output .card-head, .output-empty { display: none !important; }
+            main.wrap { margin: 0; padding: 0; max-width: none; }
+            .card { box-shadow: none; border: 0; }
+            .card-body { padding: 0; }
+            .paper { border: 0; box-shadow: none; padding: 0; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+    <div id="overlay" class="overlay" style="display: none;">
+        <div id="loginBox" class="login-box">
+            <h2>Đăng nhập</h2>
+            <form onsubmit="return handleLogin(event)">
+                <label for="username">Họ và tên</label>
+                <input type="text" id="username" required="" autocomplete="username">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" required="" autocomplete="current-password">
+                <button type="submit">Đăng nhập</button>
+            </form>
+            <p id="error" style="color: red; display: none;">Sai tên hoặc mật khẩu</p>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <div class="wrap">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+                        <path d="M7 2c0 5 10 5 10 10S7 17 7 22"></path><path d="M17 2c0 5-10 5-10 10s10 5 10 10"></path>
+                        <path d="M8.5 5h7M8.5 19h7M10 8.5h4M10 15.5h4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Ngân hàng câu hỏi Sinh học 12</h1>
+                    <p>Chọn số câu theo chủ đề và mức độ → tạo đề kiểm tra → xuất file Word</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- 1. Ma trận đề -->
+        <details class="card no-print" open="">
+            <summary class="card-head">
+                <div>
+                    <h2><span class="num">1</span>Ma trận đề tham khảo</h2>
+                    <p class="sub">Đối chiếu khi phân bổ số câu cho từng chủ đề</p>
+                </div>
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="card-body">
+                <div class="tabs" role="tablist">
+                    <button type="button" class="tab active" data-tab="m-qg">Đề minh hoạ THPT QG</button>
+                    <button type="button" class="tab" data-tab="m-hk1">Học kì I – Lớp 12</button>
+                    <button type="button" class="tab" data-tab="m-hk2">Học kì II – Lớp 12</button>
+                </div>
+
+                <div class="tab-panel active" id="m-qg">
+                    <div class="panel-title">Ma trận đề minh hoạ THPT Quốc gia</div>
+                    <div id="mainContent" style="display: block;">
+                        <div class="table-scroll"><table class="mtable"><thead><tr><th rowspan="2">Nội dung</th><th colspan="3">Nhận thức sinh học</th><th colspan="2">Tìm hiểu thế giới sống</th><th colspan="2">Vận dụng kiến thức, kĩ năng</th><th rowspan="2">Tổng</th></tr><tr><th>Biết</th><th>Hiểu</th><th>Vận dụng</th><th>Hiểu</th><th>Vận dụng</th><th>Hiểu</th><th>Vận dụng</th></tr></thead><tbody><tr><td class="left">Sinh học tế bào</td><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ratio">2 (5%)</td></tr><tr><td class="left">Sinh học cơ thể</td><td>3</td><td></td><td></td><td>1</td><td></td><td>2</td><td></td><td class="ratio">6 (15%)</td></tr><tr><td class="left">Di truyền</td><td>3</td><td>2</td><td>3</td><td>3</td><td></td><td>1</td><td>1</td><td class="ratio">16 (40%)</td></tr><tr><td class="left">Tiến hóa</td><td>4</td><td></td><td>1</td><td>1</td><td></td><td></td><td></td><td class="ratio">6 (15%)</td></tr><tr><td class="left">Sinh thái</td><td>4</td><td>1</td><td></td><td></td><td>2</td><td>1</td><td>1</td><td class="ratio">10 (25%)</td></tr></tbody><tfoot><tr><td class="left">Tổng</td><td>16</td><td>3</td><td>5</td><td>5</td><td>5</td><td>4</td><td>2</td><td class="ratio">40 (100%)</td></tr></tfoot></table></div>
+                    </div>
+                </div>
+                <div class="tab-panel" id="m-hk1">
+                    <div class="panel-title">Ma trận đề học kì I Sinh học lớp 12</div>
+                    <div class="table-scroll"><table class="mtable"><thead><tr><th rowspan="3">TT</th><th rowspan="3">Chủ đề / Chương</th><th rowspan="3">Nội dung / đơn vị kiến thức</th><th colspan="15">Mức độ đánh giá</th><th rowspan="3">Tỉ lệ điểm</th></tr><tr><th colspan="3">TNKQ</th><th colspan="3">“Đúng – Sai”</th><th colspan="3">Trả lời ngắn</th><th colspan="3">Tự luận</th><th colspan="3">Tổng</th></tr><tr><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th></tr></thead><tbody><tr><td class="chapter" rowspan="4">1</td><td class="chapter" rowspan="4">Tính di truyền</td><td class="left">DTH phân tử</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td><td>2</td><td></td><td>3</td><td>3</td><td></td><td class="ratio">15%</td></tr><tr><td class="left">Các quy luật di truyền</td><td>1</td><td>1</td><td>2</td><td></td><td></td><td></td><td>1</td><td></td><td>1</td><td></td><td></td><td></td><td>2</td><td>1</td><td>3</td><td class="ratio">15%</td></tr><tr><td class="left">DTH quần thể</td><td></td><td></td><td></td><td>2</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td><td>1</td><td>1</td><td class="ratio">10%</td></tr><tr><td class="left">DTH người và ứng dụng</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>2</td><td>2</td><td></td><td class="ratio">10%</td></tr><tr><td class="chapter" rowspan="4">2</td><td class="chapter" rowspan="4">Tính biến dị</td><td class="left">Đột biến gene</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td>2</td><td>2</td><td>1</td><td>2</td><td>3</td><td class="ratio">15%</td></tr><tr><td class="left">Đột biến cấu trúc NST</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td><td></td><td>1</td><td>3</td><td></td><td>1</td><td class="ratio">10%</td></tr><tr><td class="left">Đột biến số lượng NST</td><td>1</td><td>1</td><td>1</td><td></td><td></td><td></td><td>1</td><td>1</td><td>1</td><td></td><td></td><td></td><td>2</td><td>2</td><td>2</td><td class="ratio">15%</td></tr><tr><td class="left">Thường biến</td><td></td><td></td><td></td><td>1</td><td>1</td><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td>2</td><td class="ratio">10%</td></tr></tbody><tfoot><tr><td colspan="3">Tổng số câu</td><td>5</td><td>4</td><td>3</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td><td>3</td><td>5</td><td>4</td><td>3</td><td>16</td><td>12</td><td>12</td><td>40</td></tr><tr><td colspan="3">Tổng số điểm</td><td colspan="3">3</td><td colspan="3">2</td><td colspan="3">2</td><td colspan="3">3</td><td>4</td><td>3</td><td>3</td><td>10</td></tr><tr><td colspan="3">Tỉ lệ %</td><td colspan="3">30%</td><td colspan="3">20%</td><td colspan="3">20%</td><td colspan="3">30%</td><td>40%</td><td>30%</td><td>30%</td><td>100%</td></tr></tfoot></table></div>
+                </div>
+                <div class="tab-panel" id="m-hk2">
+                    <div class="panel-title">Ma trận đề học kì II Sinh học lớp 12</div>
+                    <div class="table-scroll"><table class="mtable"><thead><tr><th rowspan="3">TT</th><th rowspan="3">Chủ đề / Chương</th><th rowspan="3">Nội dung / đơn vị kiến thức</th><th colspan="15">Mức độ đánh giá</th><th rowspan="3">Tỉ lệ điểm</th></tr><tr><th colspan="3">TNKQ</th><th colspan="3">“Đúng – Sai”</th><th colspan="3">Trả lời ngắn</th><th colspan="3">Tự luận</th><th colspan="3">Tổng</th></tr><tr><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th><th>Biết</th><th>Hiểu</th><th>VD</th></tr></thead><tbody><tr><td class="chapter" rowspan="4">1</td><td class="chapter" rowspan="4">Tiến hóa học</td><td class="left">Các bằng chứng tiến hóa</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td><td>2</td><td></td><td>3</td><td>2</td><td></td><td class="ratio">12,5%</td></tr><tr><td class="left">Quan niệm của Darwin về CLTN và sự HT loài</td><td>1</td><td></td><td>2</td><td></td><td></td><td></td><td>1</td><td></td><td>1</td><td></td><td></td><td></td><td>2</td><td></td><td>3</td><td class="ratio">12,5%</td></tr><tr><td class="left">Học thuyết TH tổng hợp hiện đại</td><td></td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td><td>2</td><td>2</td><td class="ratio">15%</td></tr><tr><td class="left">THL và phát sinh chủng loại</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>2</td><td>2</td><td></td><td class="ratio">10%</td></tr><tr><td class="chapter" rowspan="6">2</td><td class="chapter" rowspan="6">Sinh thái học</td><td class="left">MT và các nhân tố ST</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td><td>2</td><td></td><td>2</td><td>2</td><td class="ratio">10%</td></tr><tr><td class="left">Sinh thái học quần thể</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td><td></td><td>1</td><td>3</td><td></td><td>1</td><td class="ratio">10%</td></tr><tr><td class="left">Sinh thái học quần xã</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td></td><td>1</td><td>1</td><td>1</td><td class="ratio">7,5%</td></tr><tr><td class="left">Hệ sinh thái</td><td></td><td></td><td></td><td>1</td><td>1</td><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td>2</td><td class="ratio">10%</td></tr><tr><td class="left">Khu sinh học, sinh quyển</td><td></td><td>1</td><td></td><td></td><td></td><td></td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td></td><td class="ratio">7,5%</td></tr><tr><td class="left">Sinh thái học phục hồi và bảo tồn</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td></td><td></td><td>1</td><td></td><td>1</td><td class="ratio">5%</td></tr></tbody><tfoot><tr><td colspan="3">Tổng số câu</td><td>5</td><td>4</td><td>3</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td><td>3</td><td>5</td><td>4</td><td>3</td><td>16</td><td>12</td><td>12</td><td>40</td></tr><tr><td colspan="3">Tổng số điểm</td><td colspan="3">3</td><td colspan="3">2</td><td colspan="3">2</td><td colspan="3">3</td><td>4</td><td>3</td><td>3</td><td>10</td></tr><tr><td colspan="3">Tỉ lệ %</td><td colspan="3">30%</td><td colspan="3">20%</td><td colspan="3">20%</td><td colspan="3">30%</td><td>40%</td><td>30%</td><td>30%</td><td>100%</td></tr></tfoot></table></div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 2. Mã năng lực -->
+        <details class="card no-print">
+            <summary class="card-head">
+                <div>
+                    <h2><span class="num">2</span>Mã hoá biểu hiện năng lực</h2>
+                    <p class="sub">NT – Nhận thức sinh học · TH – Tìm hiểu thế giới sống · VD – Vận dụng kiến thức, kĩ năng</p>
+                </div>
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="card-body">
+                <div class="levels">
+                    <div class="level nb">
+                        <h3><span class="tag">NB</span>Nhận biết</h3>
+                        <ul>
+                            <li><code>NT1</code><span>Nhận biết, kể tên, phát biểu, nêu được các đối tượng, khái niệm, quy luật, quá trình sống.</span></li>
+                            <li><code>NT2</code><span>Trình bày được các đặc điểm, vai trò của các đối tượng và các quá trình sống bằng các hình thức biểu đạt như ngôn ngữ nói, viết, công thức, sơ đồ, biểu đồ.</span></li>
+                        </ul>
+                    </div>
+                    <div class="level th">
+                        <h3><span class="tag">TH</span>Thông hiểu</h3>
+                        <ul>
+                            <li><code>NT3</code><span>Phân loại được các đối tượng, hiện tượng sống theo các tiêu chí khác nhau.</span></li>
+                            <li><code>NT4</code><span>Phân tích được các đặc điểm của một đối tượng, sự vật, quá trình theo logic nhất định.</span></li>
+                            <li><code>NT5</code><span>So sánh, lựa chọn được các đối tượng, khái niệm, các cơ chế, quá trình sống dựa theo các tiêu chí nhất định.</span></li>
+                            <li><code>NT6</code><span>Giải thích được mối quan hệ giữa các sự vật và hiện tượng (nguyên nhân – kết quả, cấu tạo – chức năng, …).</span></li>
+                            <li><code>TH1</code><span>Đề xuất vấn đề liên quan đến thế giới sống: đặt ra được các câu hỏi liên quan đến vấn đề; phân tích được bối cảnh để đề xuất vấn đề; dùng ngôn ngữ của mình biểu đạt được vấn đề đã đề xuất.</span></li>
+                            <li><code>TH2</code><span>Đưa ra phán đoán và xây dựng giả thuyết: phân tích được vấn đề để nêu được phán đoán; xây dựng và phát biểu được giả thuyết nghiên cứu.</span></li>
+                            <li><code>TH3</code><span>Lập kế hoạch thực hiện: xây dựng được khung logic nội dung tìm hiểu; lựa chọn được phương pháp thích hợp (quan sát, thực nghiệm, điều tra, phỏng vấn, hồi cứu tư liệu…); lập được kế hoạch triển khai hoạt động nghiên cứu (gọi chung là thiết kế nghiên cứu).</span></li>
+                            <li><code>VD1</code><span>Giải thích thực tiễn: giải thích, đánh giá được những hiện tượng thường gặp trong tự nhiên hoặc trong đời sống, tác động của chúng đến phát triển bền vững; giải thích, đánh giá, phản biện được một số mô hình công nghệ ở mức độ phù hợp.</span></li>
+                        </ul>
+                    </div>
+                    <div class="level vd">
+                        <h3><span class="tag">VD</span>Vận dụng</h3>
+                        <ul>
+                            <li><code>NT7</code><span>Nhận ra và chỉnh sửa được những điểm sai; đưa ra được những nhận định có tính phê phán (phản biện) liên quan tới chủ đề trong thảo luận.</span></li>
+                            <li><code>NT8</code><span>Tìm được từ khoá, sử dụng được thuật ngữ khoa học, kết nối được thông tin theo logic có ý nghĩa, lập được dàn ý khi đọc và trình bày các văn bản khoa học; sử dụng được các hình thức ngôn ngữ biểu đạt khác nhau.</span></li>
+                            <li><code>TH4</code><span>Thực hiện kế hoạch (vd: thực hiện nghiên cứu): thu thập, lưu trữ được dữ liệu từ kết quả tổng quan, thực nghiệm, điều tra; đánh giá được kết quả dựa trên phân tích, xử lí các dữ liệu bằng các tham số thống kê đơn giản; so sánh được kết quả với giả thuyết, rút ra kết luận và điều chỉnh (nếu cần); đề xuất được ý kiến khuyến nghị vận dụng kết quả nghiên cứu, hoặc vấn đề nghiên cứu tiếp.</span></li>
+                            <li><code>TH5</code><span>Viết, trình bày báo cáo và thảo luận: sử dụng được ngôn ngữ, hình vẽ, sơ đồ, biểu bảng để biểu đạt quá trình và kết quả nghiên cứu; viết được báo cáo nghiên cứu; hợp tác được với đối tác bằng thái độ lắng nghe tích cực và tôn trọng quan điểm, ý kiến đánh giá do người khác đưa ra để tiếp thu tích cực và giải trình, phản biện, bảo vệ kết quả nghiên cứu một cách thuyết phục.</span></li>
+                            <li><code>VD2</code><span>Có hành vi, thái độ thích hợp: đề xuất, thực hiện một số giải pháp để bảo vệ sức khoẻ bản thân, gia đình và cộng đồng; bảo vệ thiên nhiên, môi trường, thích ứng với biến đổi khí hậu, đáp ứng yêu cầu phát triển bền vững.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 3. Chọn câu hỏi -->
+        <section class="card container no-print">
+            <div class="card-head">
+                <div>
+                    <h2><span class="num">3</span>Chọn số câu hỏi theo chủ đề</h2>
+                    <p class="sub">Nhập số câu cho từng ô (0 = không lấy). Bộ đếm ở thanh dưới cùng so sánh với cấu trúc đề chuẩn.</p>
+                </div>
+                <div class="format-pills">
+                    <span class="pill mc">MC · 18 câu · 25% NB – 5% TH – 15% VD</span>
+                    <span class="pill tf">Đúng/Sai · 4 câu · 10% NB – 20% TH – 10% VD</span>
+                    <span class="pill sa">Trả lời ngắn · 6 câu · 5% – 5% – 5% · HSG · KTTT</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="controls">
+                    <div class="qscroll"><table class="qtable"><thead>
+<tr class="h1"><th class="topic-h" rowspan="2">Chủ đề</th><th class="g-mc gs" colspan="3">Trắc nghiệm (MC)</th><th class="g-tf gs" colspan="3">Đúng / Sai (TF)</th><th class="g-sa gs" colspan="5">Trả lời ngắn (SA)</th><th class="g-total gs" rowspan="2">Tổng</th></tr><tr class="h2">
+<th class="gs">NB</th>
+<th class="">TH</th>
+<th class="">VD</th>
+<th class="gs">NB</th>
+<th class="">TH</th>
+<th class="">VD</th>
+<th class="gs">NB</th>
+<th class="">TH</th>
+<th class="">VD</th>
+<th class="">HSG</th>
+<th class="">KTTT</th>
+</tr></thead><tbody>
+<tr class="group"><th colspan="13"><span>Di truyền phân tử</span></th></tr>
+<tr data-row=""><td class="topic"><span class="t-name">DNA và tái bản DNA</span><span class="t-code">DNA</span></td><td class="c-mc gs"><input type="number" id="mcDNA-l1" min="0" max="400" value="0" aria-label="MC NB – DNA và tái bản DNA" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDNA-l2" min="0" max="400" value="0" aria-label="MC TH – DNA và tái bản DNA" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDNA-l3" min="0" max="400" value="0" aria-label="MC VD – DNA và tái bản DNA" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfDNA-l1" min="0" max="400" value="0" aria-label="TF NB – DNA và tái bản DNA" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDNA-l2" min="0" max="400" value="0" aria-label="TF TH – DNA và tái bản DNA" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDNA-l3" min="0" max="400" value="0" aria-label="TF VD – DNA và tái bản DNA" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saDNA-l1" min="0" max="400" value="0" aria-label="SA NB – DNA và tái bản DNA" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saDNA-l2" min="0" max="400" value="0" aria-label="SA TH – DNA và tái bản DNA" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saDNA-l3" min="0" max="400" value="0" aria-label="SA VD – DNA và tái bản DNA" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saDNA-l4" min="0" max="400" value="0" aria-label="SA HSG – DNA và tái bản DNA" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saDNA-l5" min="0" max="400" value="0" aria-label="SA KTTT – DNA và tái bản DNA" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Gene và sự biểu hiện gene</span><span class="t-code">Gene</span></td><td class="c-mc gs"><input type="number" id="mcGene-l1" min="0" max="400" value="0" aria-label="MC NB – Gene và sự biểu hiện gene" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcGene-l2" min="0" max="400" value="0" aria-label="MC TH – Gene và sự biểu hiện gene" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcGene-l3" min="0" max="400" value="0" aria-label="MC VD – Gene và sự biểu hiện gene" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfGene-l1" min="0" max="400" value="0" aria-label="TF NB – Gene và sự biểu hiện gene" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfGene-l2" min="0" max="400" value="0" aria-label="TF TH – Gene và sự biểu hiện gene" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfGene-l3" min="0" max="400" value="0" aria-label="TF VD – Gene và sự biểu hiện gene" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saGene-l1" min="0" max="400" value="0" aria-label="SA NB – Gene và sự biểu hiện gene" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saGene-l2" min="0" max="400" value="0" aria-label="SA TH – Gene và sự biểu hiện gene" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saGene-l3" min="0" max="400" value="0" aria-label="SA VD – Gene và sự biểu hiện gene" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saGene-l4" min="0" max="400" value="0" aria-label="SA HSG – Gene và sự biểu hiện gene" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saGene-l5" min="0" max="400" value="0" aria-label="SA KTTT – Gene và sự biểu hiện gene" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Điều hoà biểu hiện gene</span><span class="t-code">Dieuhoa</span></td><td class="c-mc gs"><input type="number" id="mcDieuhoa-l1" min="0" max="400" value="0" aria-label="MC NB – Điều hoà biểu hiện gene" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDieuhoa-l2" min="0" max="400" value="0" aria-label="MC TH – Điều hoà biểu hiện gene" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDieuhoa-l3" min="0" max="400" value="0" aria-label="MC VD – Điều hoà biểu hiện gene" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfDieuhoa-l1" min="0" max="400" value="0" aria-label="TF NB – Điều hoà biểu hiện gene" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDieuhoa-l2" min="0" max="400" value="0" aria-label="TF TH – Điều hoà biểu hiện gene" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDieuhoa-l3" min="0" max="400" value="0" aria-label="TF VD – Điều hoà biểu hiện gene" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saDieuhoa-l1" min="0" max="400" value="0" aria-label="SA NB – Điều hoà biểu hiện gene" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saDieuhoa-l2" min="0" max="400" value="0" aria-label="SA TH – Điều hoà biểu hiện gene" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saDieuhoa-l3" min="0" max="400" value="0" aria-label="SA VD – Điều hoà biểu hiện gene" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saDieuhoa-l4" min="0" max="400" value="0" aria-label="SA HSG – Điều hoà biểu hiện gene" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saDieuhoa-l5" min="0" max="400" value="0" aria-label="SA KTTT – Điều hoà biểu hiện gene" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Đột biến gene</span><span class="t-code">DBG</span></td><td class="c-mc gs"><input type="number" id="mcDBG-l1" min="0" max="400" value="0" aria-label="MC NB – Đột biến gene" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDBG-l2" min="0" max="400" value="0" aria-label="MC TH – Đột biến gene" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDBG-l3" min="0" max="400" value="0" aria-label="MC VD – Đột biến gene" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfDBG-l1" min="0" max="400" value="0" aria-label="TF NB – Đột biến gene" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDBG-l2" min="0" max="400" value="0" aria-label="TF TH – Đột biến gene" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDBG-l3" min="0" max="400" value="0" aria-label="TF VD – Đột biến gene" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saDBG-l1" min="0" max="400" value="0" aria-label="SA NB – Đột biến gene" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saDBG-l2" min="0" max="400" value="0" aria-label="SA TH – Đột biến gene" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saDBG-l3" min="0" max="400" value="0" aria-label="SA VD – Đột biến gene" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saDBG-l4" min="0" max="400" value="0" aria-label="SA HSG – Đột biến gene" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saDBG-l5" min="0" max="400" value="0" aria-label="SA KTTT – Đột biến gene" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Công nghệ gene</span><span class="t-code">CNG</span></td><td class="c-mc gs"><input type="number" id="mcCNG-l1" min="0" max="400" value="0" aria-label="MC NB – Công nghệ gene" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcCNG-l2" min="0" max="400" value="0" aria-label="MC TH – Công nghệ gene" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcCNG-l3" min="0" max="400" value="0" aria-label="MC VD – Công nghệ gene" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfCNG-l1" min="0" max="400" value="0" aria-label="TF NB – Công nghệ gene" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfCNG-l2" min="0" max="400" value="0" aria-label="TF TH – Công nghệ gene" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfCNG-l3" min="0" max="400" value="0" aria-label="TF VD – Công nghệ gene" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saCNG-l1" min="0" max="400" value="0" aria-label="SA NB – Công nghệ gene" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saCNG-l2" min="0" max="400" value="0" aria-label="SA TH – Công nghệ gene" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saCNG-l3" min="0" max="400" value="0" aria-label="SA VD – Công nghệ gene" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saCNG-l4" min="0" max="400" value="0" aria-label="SA HSG – Công nghệ gene" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saCNG-l5" min="0" max="400" value="0" aria-label="SA KTTT – Công nghệ gene" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Thực hành tách chiết DNA</span><span class="t-code">TCDNA</span></td><td class="c-mc gs"><input type="number" id="mcTCDNA-l1" min="0" max="400" value="0" aria-label="MC NB – Thực hành tách chiết DNA" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcTCDNA-l2" min="0" max="400" value="0" aria-label="MC TH – Thực hành tách chiết DNA" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcTCDNA-l3" min="0" max="400" value="0" aria-label="MC VD – Thực hành tách chiết DNA" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfTCDNA-l1" min="0" max="400" value="0" aria-label="TF NB – Thực hành tách chiết DNA" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfTCDNA-l2" min="0" max="400" value="0" aria-label="TF TH – Thực hành tách chiết DNA" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfTCDNA-l3" min="0" max="400" value="0" aria-label="TF VD – Thực hành tách chiết DNA" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saTCDNA-l1" min="0" max="400" value="0" aria-label="SA NB – Thực hành tách chiết DNA" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saTCDNA-l2" min="0" max="400" value="0" aria-label="SA TH – Thực hành tách chiết DNA" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saTCDNA-l3" min="0" max="400" value="0" aria-label="SA VD – Thực hành tách chiết DNA" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saTCDNA-l4" min="0" max="400" value="0" aria-label="SA HSG – Thực hành tách chiết DNA" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saTCDNA-l5" min="0" max="400" value="0" aria-label="SA KTTT – Thực hành tách chiết DNA" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr class="group"><th colspan="13"><span>Di truyền nhiễm sắc thể</span></th></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Nhiễm sắc thể</span><span class="t-code">NST</span></td><td class="c-mc gs"><input type="number" id="mcNST-l1" min="0" max="400" value="0" aria-label="MC NB – Nhiễm sắc thể" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcNST-l2" min="0" max="400" value="0" aria-label="MC TH – Nhiễm sắc thể" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcNST-l3" min="0" max="400" value="0" aria-label="MC VD – Nhiễm sắc thể" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfNST-l1" min="0" max="400" value="0" aria-label="TF NB – Nhiễm sắc thể" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfNST-l2" min="0" max="400" value="0" aria-label="TF TH – Nhiễm sắc thể" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfNST-l3" min="0" max="400" value="0" aria-label="TF VD – Nhiễm sắc thể" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saNST-l1" min="0" max="400" value="0" aria-label="SA NB – Nhiễm sắc thể" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saNST-l2" min="0" max="400" value="0" aria-label="SA TH – Nhiễm sắc thể" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saNST-l3" min="0" max="400" value="0" aria-label="SA VD – Nhiễm sắc thể" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saNST-l4" min="0" max="400" value="0" aria-label="SA HSG – Nhiễm sắc thể" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saNST-l5" min="0" max="400" value="0" aria-label="SA KTTT – Nhiễm sắc thể" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Di truyền Mendel</span><span class="t-code">Mendel</span></td><td class="c-mc gs"><input type="number" id="mcMendel-l1" min="0" max="400" value="0" aria-label="MC NB – Di truyền Mendel" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcMendel-l2" min="0" max="400" value="0" aria-label="MC TH – Di truyền Mendel" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcMendel-l3" min="0" max="400" value="0" aria-label="MC VD – Di truyền Mendel" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfMendel-l1" min="0" max="400" value="0" aria-label="TF NB – Di truyền Mendel" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfMendel-l2" min="0" max="400" value="0" aria-label="TF TH – Di truyền Mendel" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfMendel-l3" min="0" max="400" value="0" aria-label="TF VD – Di truyền Mendel" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saMendel-l1" min="0" max="400" value="0" aria-label="SA NB – Di truyền Mendel" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saMendel-l2" min="0" max="400" value="0" aria-label="SA TH – Di truyền Mendel" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saMendel-l3" min="0" max="400" value="0" aria-label="SA VD – Di truyền Mendel" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saMendel-l4" min="0" max="400" value="0" aria-label="SA HSG – Di truyền Mendel" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saMendel-l5" min="0" max="400" value="0" aria-label="SA KTTT – Di truyền Mendel" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Di truyền bổ sung Mendel</span><span class="t-code">BSMD</span></td><td class="c-mc gs"><input type="number" id="mcBSMD-l1" min="0" max="400" value="0" aria-label="MC NB – Di truyền bổ sung Mendel" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcBSMD-l2" min="0" max="400" value="0" aria-label="MC TH – Di truyền bổ sung Mendel" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcBSMD-l3" min="0" max="400" value="0" aria-label="MC VD – Di truyền bổ sung Mendel" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfBSMD-l1" min="0" max="400" value="0" aria-label="TF NB – Di truyền bổ sung Mendel" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfBSMD-l2" min="0" max="400" value="0" aria-label="TF TH – Di truyền bổ sung Mendel" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfBSMD-l3" min="0" max="400" value="0" aria-label="TF VD – Di truyền bổ sung Mendel" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saBSMD-l1" min="0" max="400" value="0" aria-label="SA NB – Di truyền bổ sung Mendel" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saBSMD-l2" min="0" max="400" value="0" aria-label="SA TH – Di truyền bổ sung Mendel" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saBSMD-l3" min="0" max="400" value="0" aria-label="SA VD – Di truyền bổ sung Mendel" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saBSMD-l4" min="0" max="400" value="0" aria-label="SA HSG – Di truyền bổ sung Mendel" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saBSMD-l5" min="0" max="400" value="0" aria-label="SA KTTT – Di truyền bổ sung Mendel" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Di truyền giới tính</span><span class="t-code">Gioitinh</span></td><td class="c-mc gs"><input type="number" id="mcGioitinh-l1" min="0" max="400" value="0" aria-label="MC NB – Di truyền giới tính" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcGioitinh-l2" min="0" max="400" value="0" aria-label="MC TH – Di truyền giới tính" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcGioitinh-l3" min="0" max="400" value="0" aria-label="MC VD – Di truyền giới tính" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfGioitinh-l1" min="0" max="400" value="0" aria-label="TF NB – Di truyền giới tính" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfGioitinh-l2" min="0" max="400" value="0" aria-label="TF TH – Di truyền giới tính" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfGioitinh-l3" min="0" max="400" value="0" aria-label="TF VD – Di truyền giới tính" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saGioitinh-l1" min="0" max="400" value="0" aria-label="SA NB – Di truyền giới tính" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saGioitinh-l2" min="0" max="400" value="0" aria-label="SA TH – Di truyền giới tính" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saGioitinh-l3" min="0" max="400" value="0" aria-label="SA VD – Di truyền giới tính" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saGioitinh-l4" min="0" max="400" value="0" aria-label="SA HSG – Di truyền giới tính" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saGioitinh-l5" min="0" max="400" value="0" aria-label="SA KTTT – Di truyền giới tính" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Di truyền Morgan (liên kết, hoán vị)</span><span class="t-code">Morgan</span></td><td class="c-mc gs"><input type="number" id="mcMorgan-l1" min="0" max="400" value="0" aria-label="MC NB – Di truyền Morgan (liên kết, hoán vị)" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcMorgan-l2" min="0" max="400" value="0" aria-label="MC TH – Di truyền Morgan (liên kết, hoán vị)" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcMorgan-l3" min="0" max="400" value="0" aria-label="MC VD – Di truyền Morgan (liên kết, hoán vị)" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfMorgan-l1" min="0" max="400" value="0" aria-label="TF NB – Di truyền Morgan (liên kết, hoán vị)" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfMorgan-l2" min="0" max="400" value="0" aria-label="TF TH – Di truyền Morgan (liên kết, hoán vị)" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfMorgan-l3" min="0" max="400" value="0" aria-label="TF VD – Di truyền Morgan (liên kết, hoán vị)" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saMorgan-l1" min="0" max="400" value="0" aria-label="SA NB – Di truyền Morgan (liên kết, hoán vị)" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saMorgan-l2" min="0" max="400" value="0" aria-label="SA TH – Di truyền Morgan (liên kết, hoán vị)" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saMorgan-l3" min="0" max="400" value="0" aria-label="SA VD – Di truyền Morgan (liên kết, hoán vị)" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saMorgan-l4" min="0" max="400" value="0" aria-label="SA HSG – Di truyền Morgan (liên kết, hoán vị)" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saMorgan-l5" min="0" max="400" value="0" aria-label="SA KTTT – Di truyền Morgan (liên kết, hoán vị)" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Đột biến nhiễm sắc thể</span><span class="t-code">DBNST</span></td><td class="c-mc gs"><input type="number" id="mcDBNST-l1" min="0" max="400" value="0" aria-label="MC NB – Đột biến nhiễm sắc thể" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDBNST-l2" min="0" max="400" value="0" aria-label="MC TH – Đột biến nhiễm sắc thể" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDBNST-l3" min="0" max="400" value="0" aria-label="MC VD – Đột biến nhiễm sắc thể" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfDBNST-l1" min="0" max="400" value="0" aria-label="TF NB – Đột biến nhiễm sắc thể" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDBNST-l2" min="0" max="400" value="0" aria-label="TF TH – Đột biến nhiễm sắc thể" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDBNST-l3" min="0" max="400" value="0" aria-label="TF VD – Đột biến nhiễm sắc thể" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saDBNST-l1" min="0" max="400" value="0" aria-label="SA NB – Đột biến nhiễm sắc thể" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saDBNST-l2" min="0" max="400" value="0" aria-label="SA TH – Đột biến nhiễm sắc thể" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saDBNST-l3" min="0" max="400" value="0" aria-label="SA VD – Đột biến nhiễm sắc thể" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saDBNST-l4" min="0" max="400" value="0" aria-label="SA HSG – Đột biến nhiễm sắc thể" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saDBNST-l5" min="0" max="400" value="0" aria-label="SA KTTT – Đột biến nhiễm sắc thể" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr class="group"><th colspan="13"><span>Di truyền học người · ngoài nhân · quần thể</span></th></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Di truyền học người và ứng dụng</span><span class="t-code">DTHNUD</span></td><td class="c-mc gs"><input type="number" id="mcDTHNUD-l1" min="0" max="400" value="0" aria-label="MC NB – Di truyền học người và ứng dụng" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDTHNUD-l2" min="0" max="400" value="0" aria-label="MC TH – Di truyền học người và ứng dụng" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDTHNUD-l3" min="0" max="400" value="0" aria-label="MC VD – Di truyền học người và ứng dụng" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfDTHNUD-l1" min="0" max="400" value="0" aria-label="TF NB – Di truyền học người và ứng dụng" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDTHNUD-l2" min="0" max="400" value="0" aria-label="TF TH – Di truyền học người và ứng dụng" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDTHNUD-l3" min="0" max="400" value="0" aria-label="TF VD – Di truyền học người và ứng dụng" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saDTHNUD-l1" min="0" max="400" value="0" aria-label="SA NB – Di truyền học người và ứng dụng" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTHNUD-l2" min="0" max="400" value="0" aria-label="SA TH – Di truyền học người và ứng dụng" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTHNUD-l3" min="0" max="400" value="0" aria-label="SA VD – Di truyền học người và ứng dụng" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTHNUD-l4" min="0" max="400" value="0" aria-label="SA HSG – Di truyền học người và ứng dụng" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTHNUD-l5" min="0" max="400" value="0" aria-label="SA KTTT – Di truyền học người và ứng dụng" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Di truyền ngoài nhân</span><span class="t-code">DTNN</span></td><td class="c-mc gs"><input type="number" id="mcDTNN-l1" min="0" max="400" value="0" aria-label="MC NB – Di truyền ngoài nhân" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDTNN-l2" min="0" max="400" value="0" aria-label="MC TH – Di truyền ngoài nhân" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDTNN-l3" min="0" max="400" value="0" aria-label="MC VD – Di truyền ngoài nhân" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfDTNN-l1" min="0" max="400" value="0" aria-label="TF NB – Di truyền ngoài nhân" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDTNN-l2" min="0" max="400" value="0" aria-label="TF TH – Di truyền ngoài nhân" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDTNN-l3" min="0" max="400" value="0" aria-label="TF VD – Di truyền ngoài nhân" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saDTNN-l1" min="0" max="400" value="0" aria-label="SA NB – Di truyền ngoài nhân" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTNN-l2" min="0" max="400" value="0" aria-label="SA TH – Di truyền ngoài nhân" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTNN-l3" min="0" max="400" value="0" aria-label="SA VD – Di truyền ngoài nhân" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTNN-l4" min="0" max="400" value="0" aria-label="SA HSG – Di truyền ngoài nhân" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTNN-l5" min="0" max="400" value="0" aria-label="SA KTTT – Di truyền ngoài nhân" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Từ gene tới tính trạng</span><span class="t-code">GeneTT</span></td><td class="c-mc gs"><input type="number" id="mcGeneTT-l1" min="0" max="400" value="0" aria-label="MC NB – Từ gene tới tính trạng" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcGeneTT-l2" min="0" max="400" value="0" aria-label="MC TH – Từ gene tới tính trạng" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcGeneTT-l3" min="0" max="400" value="0" aria-label="MC VD – Từ gene tới tính trạng" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfGeneTT-l1" min="0" max="400" value="0" aria-label="TF NB – Từ gene tới tính trạng" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfGeneTT-l2" min="0" max="400" value="0" aria-label="TF TH – Từ gene tới tính trạng" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfGeneTT-l3" min="0" max="400" value="0" aria-label="TF VD – Từ gene tới tính trạng" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saGeneTT-l1" min="0" max="400" value="0" aria-label="SA NB – Từ gene tới tính trạng" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saGeneTT-l2" min="0" max="400" value="0" aria-label="SA TH – Từ gene tới tính trạng" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saGeneTT-l3" min="0" max="400" value="0" aria-label="SA VD – Từ gene tới tính trạng" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saGeneTT-l4" min="0" max="400" value="0" aria-label="SA HSG – Từ gene tới tính trạng" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saGeneTT-l5" min="0" max="400" value="0" aria-label="SA KTTT – Từ gene tới tính trạng" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Di truyền quần thể</span><span class="t-code">DTQT</span></td><td class="c-mc gs"><input type="number" id="mcDTQT-l1" min="0" max="400" value="0" aria-label="MC NB – Di truyền quần thể" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDTQT-l2" min="0" max="400" value="0" aria-label="MC TH – Di truyền quần thể" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcDTQT-l3" min="0" max="400" value="0" aria-label="MC VD – Di truyền quần thể" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfDTQT-l1" min="0" max="400" value="0" aria-label="TF NB – Di truyền quần thể" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDTQT-l2" min="0" max="400" value="0" aria-label="TF TH – Di truyền quần thể" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfDTQT-l3" min="0" max="400" value="0" aria-label="TF VD – Di truyền quần thể" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saDTQT-l1" min="0" max="400" value="0" aria-label="SA NB – Di truyền quần thể" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTQT-l2" min="0" max="400" value="0" aria-label="SA TH – Di truyền quần thể" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTQT-l3" min="0" max="400" value="0" aria-label="SA VD – Di truyền quần thể" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTQT-l4" min="0" max="400" value="0" aria-label="SA HSG – Di truyền quần thể" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saDTQT-l5" min="0" max="400" value="0" aria-label="SA KTTT – Di truyền quần thể" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr class="group"><th colspan="13"><span>Tiến hoá</span></th></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Bằng chứng và cơ chế tiến hoá</span><span class="t-code">BCCCTH</span></td><td class="c-mc gs"><input type="number" id="mcBCCCTH-l1" min="0" max="400" value="0" aria-label="MC NB – Bằng chứng và cơ chế tiến hoá" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcBCCCTH-l2" min="0" max="400" value="0" aria-label="MC TH – Bằng chứng và cơ chế tiến hoá" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcBCCCTH-l3" min="0" max="400" value="0" aria-label="MC VD – Bằng chứng và cơ chế tiến hoá" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfBCCCTH-l1" min="0" max="400" value="0" aria-label="TF NB – Bằng chứng và cơ chế tiến hoá" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfBCCCTH-l2" min="0" max="400" value="0" aria-label="TF TH – Bằng chứng và cơ chế tiến hoá" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfBCCCTH-l3" min="0" max="400" value="0" aria-label="TF VD – Bằng chứng và cơ chế tiến hoá" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saBCCCTH-l1" min="0" max="400" value="0" aria-label="SA NB – Bằng chứng và cơ chế tiến hoá" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saBCCCTH-l2" min="0" max="400" value="0" aria-label="SA TH – Bằng chứng và cơ chế tiến hoá" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saBCCCTH-l3" min="0" max="400" value="0" aria-label="SA VD – Bằng chứng và cơ chế tiến hoá" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saBCCCTH-l4" min="0" max="400" value="0" aria-label="SA HSG – Bằng chứng và cơ chế tiến hoá" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saBCCCTH-l5" min="0" max="400" value="0" aria-label="SA KTTT – Bằng chứng và cơ chế tiến hoá" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Học thuyết tiến hoá tổng hợp hiện đại</span><span class="t-code">THHD</span></td><td class="c-mc gs"><input type="number" id="mcTHHD-l1" min="0" max="400" value="0" aria-label="MC NB – Học thuyết tiến hoá tổng hợp hiện đại" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcTHHD-l2" min="0" max="400" value="0" aria-label="MC TH – Học thuyết tiến hoá tổng hợp hiện đại" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcTHHD-l3" min="0" max="400" value="0" aria-label="MC VD – Học thuyết tiến hoá tổng hợp hiện đại" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfTHHD-l1" min="0" max="400" value="0" aria-label="TF NB – Học thuyết tiến hoá tổng hợp hiện đại" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfTHHD-l2" min="0" max="400" value="0" aria-label="TF TH – Học thuyết tiến hoá tổng hợp hiện đại" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfTHHD-l3" min="0" max="400" value="0" aria-label="TF VD – Học thuyết tiến hoá tổng hợp hiện đại" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saTHHD-l1" min="0" max="400" value="0" aria-label="SA NB – Học thuyết tiến hoá tổng hợp hiện đại" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saTHHD-l2" min="0" max="400" value="0" aria-label="SA TH – Học thuyết tiến hoá tổng hợp hiện đại" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saTHHD-l3" min="0" max="400" value="0" aria-label="SA VD – Học thuyết tiến hoá tổng hợp hiện đại" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saTHHD-l4" min="0" max="400" value="0" aria-label="SA HSG – Học thuyết tiến hoá tổng hợp hiện đại" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saTHHD-l5" min="0" max="400" value="0" aria-label="SA KTTT – Học thuyết tiến hoá tổng hợp hiện đại" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Sự phát sinh chủng loại</span><span class="t-code">SPSCL</span></td><td class="c-mc gs"><input type="number" id="mcSPSCL-l1" min="0" max="400" value="0" aria-label="MC NB – Sự phát sinh chủng loại" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSPSCL-l2" min="0" max="400" value="0" aria-label="MC TH – Sự phát sinh chủng loại" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSPSCL-l3" min="0" max="400" value="0" aria-label="MC VD – Sự phát sinh chủng loại" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfSPSCL-l1" min="0" max="400" value="0" aria-label="TF NB – Sự phát sinh chủng loại" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSPSCL-l2" min="0" max="400" value="0" aria-label="TF TH – Sự phát sinh chủng loại" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSPSCL-l3" min="0" max="400" value="0" aria-label="TF VD – Sự phát sinh chủng loại" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saSPSCL-l1" min="0" max="400" value="0" aria-label="SA NB – Sự phát sinh chủng loại" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saSPSCL-l2" min="0" max="400" value="0" aria-label="SA TH – Sự phát sinh chủng loại" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saSPSCL-l3" min="0" max="400" value="0" aria-label="SA VD – Sự phát sinh chủng loại" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saSPSCL-l4" min="0" max="400" value="0" aria-label="SA HSG – Sự phát sinh chủng loại" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saSPSCL-l5" min="0" max="400" value="0" aria-label="SA KTTT – Sự phát sinh chủng loại" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr class="group"><th colspan="13"><span>Sinh thái học</span></th></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Sinh thái học cá thể</span><span class="t-code">STHCT</span></td><td class="c-mc gs"><input type="number" id="mcSTHCT-l1" min="0" max="400" value="0" aria-label="MC NB – Sinh thái học cá thể" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTHCT-l2" min="0" max="400" value="0" aria-label="MC TH – Sinh thái học cá thể" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTHCT-l3" min="0" max="400" value="0" aria-label="MC VD – Sinh thái học cá thể" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfSTHCT-l1" min="0" max="400" value="0" aria-label="TF NB – Sinh thái học cá thể" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTHCT-l2" min="0" max="400" value="0" aria-label="TF TH – Sinh thái học cá thể" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTHCT-l3" min="0" max="400" value="0" aria-label="TF VD – Sinh thái học cá thể" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saSTHCT-l1" min="0" max="400" value="0" aria-label="SA NB – Sinh thái học cá thể" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHCT-l2" min="0" max="400" value="0" aria-label="SA TH – Sinh thái học cá thể" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHCT-l3" min="0" max="400" value="0" aria-label="SA VD – Sinh thái học cá thể" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHCT-l4" min="0" max="400" value="0" aria-label="SA HSG – Sinh thái học cá thể" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHCT-l5" min="0" max="400" value="0" aria-label="SA KTTT – Sinh thái học cá thể" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Sinh thái học quần thể</span><span class="t-code">STHQT</span></td><td class="c-mc gs"><input type="number" id="mcSTHQT-l1" min="0" max="400" value="0" aria-label="MC NB – Sinh thái học quần thể" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTHQT-l2" min="0" max="400" value="0" aria-label="MC TH – Sinh thái học quần thể" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTHQT-l3" min="0" max="400" value="0" aria-label="MC VD – Sinh thái học quần thể" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfSTHQT-l1" min="0" max="400" value="0" aria-label="TF NB – Sinh thái học quần thể" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTHQT-l2" min="0" max="400" value="0" aria-label="TF TH – Sinh thái học quần thể" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTHQT-l3" min="0" max="400" value="0" aria-label="TF VD – Sinh thái học quần thể" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saSTHQT-l1" min="0" max="400" value="0" aria-label="SA NB – Sinh thái học quần thể" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHQT-l2" min="0" max="400" value="0" aria-label="SA TH – Sinh thái học quần thể" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHQT-l3" min="0" max="400" value="0" aria-label="SA VD – Sinh thái học quần thể" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHQT-l4" min="0" max="400" value="0" aria-label="SA HSG – Sinh thái học quần thể" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHQT-l5" min="0" max="400" value="0" aria-label="SA KTTT – Sinh thái học quần thể" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Sinh thái học quần xã</span><span class="t-code">STHQX</span></td><td class="c-mc gs"><input type="number" id="mcSTHQX-l1" min="0" max="400" value="0" aria-label="MC NB – Sinh thái học quần xã" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTHQX-l2" min="0" max="400" value="0" aria-label="MC TH – Sinh thái học quần xã" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcSTHQX-l3" min="0" max="400" value="0" aria-label="MC VD – Sinh thái học quần xã" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfSTHQX-l1" min="0" max="400" value="0" aria-label="TF NB – Sinh thái học quần xã" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTHQX-l2" min="0" max="400" value="0" aria-label="TF TH – Sinh thái học quần xã" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfSTHQX-l3" min="0" max="400" value="0" aria-label="TF VD – Sinh thái học quần xã" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saSTHQX-l1" min="0" max="400" value="0" aria-label="SA NB – Sinh thái học quần xã" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHQX-l2" min="0" max="400" value="0" aria-label="SA TH – Sinh thái học quần xã" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHQX-l3" min="0" max="400" value="0" aria-label="SA VD – Sinh thái học quần xã" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHQX-l4" min="0" max="400" value="0" aria-label="SA HSG – Sinh thái học quần xã" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saSTHQX-l5" min="0" max="400" value="0" aria-label="SA KTTT – Sinh thái học quần xã" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+<tr data-row=""><td class="topic"><span class="t-name">Hệ sinh thái, sinh quyển và bảo vệ môi trường</span><span class="t-code">HST</span></td><td class="c-mc gs"><input type="number" id="mcHST-l1" min="0" max="400" value="0" aria-label="MC NB – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="MC · NB" class="is-zero"></td><td class="c-mc"><input type="number" id="mcHST-l2" min="0" max="400" value="0" aria-label="MC TH – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="MC · TH" class="is-zero"></td><td class="c-mc"><input type="number" id="mcHST-l3" min="0" max="400" value="0" aria-label="MC VD – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="MC · VD" class="is-zero"></td><td class="c-tf gs"><input type="number" id="tfHST-l1" min="0" max="400" value="0" aria-label="TF NB – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="TF · NB" class="is-zero"></td><td class="c-tf"><input type="number" id="tfHST-l2" min="0" max="400" value="0" aria-label="TF TH – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="TF · TH" class="is-zero"></td><td class="c-tf"><input type="number" id="tfHST-l3" min="0" max="400" value="0" aria-label="TF VD – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="TF · VD" class="is-zero"></td><td class="c-sa gs"><input type="number" id="saHST-l1" min="0" max="400" value="0" aria-label="SA NB – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="SA · NB" class="is-zero"></td><td class="c-sa"><input type="number" id="saHST-l2" min="0" max="400" value="0" aria-label="SA TH – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="SA · TH" class="is-zero"></td><td class="c-sa"><input type="number" id="saHST-l3" min="0" max="400" value="0" aria-label="SA VD – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="SA · VD" class="is-zero"></td><td class="c-sa"><input type="number" id="saHST-l4" min="0" max="400" value="0" aria-label="SA HSG – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="SA · HSG" class="is-zero"></td><td class="c-sa"><input type="number" id="saHST-l5" min="0" max="400" value="0" aria-label="SA KTTT – Hệ sinh thái, sinh quyển và bảo vệ môi trường" title="SA · KTTT" class="is-zero"></td><td class="row-total gs">–</td></tr>
+</tbody></table></div>
+                </div>
+                <p class="hint"><b>Mẹo:</b> bấm vào ô là chọn sẵn số cũ để gõ đè; dùng phím <b>Tab</b> để chuyển ô, <b>↑ / ↓</b> để tăng giảm.</p>
+            </div>
+        </section>
+
+        <div class="error" id="error-message"></div>
+
+        <!-- 4. Đề đã tạo -->
+        <section class="card" id="output">
+            <div class="card-head">
+                <div>
+                    <h2><span class="num">4</span>Đề kiểm tra</h2>
+                    <p class="sub">Xem trước đề và đáp án trước khi xuất file Word</p>
+                </div>
+                <div class="output-actions">
+                    <button type="button" class="btn secondary" onclick="exportToWord()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+                        Xuất file Word
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="output-empty">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+                    <div>Chưa có đề. Chọn số câu ở mục 3 rồi bấm <b>Tạo đề kiểm tra</b>.</div>
+                </div>
+                <div class="paper-holder">
+                    <div class="paper" id="paper" hidden="">
+                        <div class="exam" id="exam-content"></div>
+                        <div class="answers" id="answers-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Thanh thao tác cố định -->
+    <div class="action-bar">
+        <div class="wrap bar-inner">
+            <div class="counters">
+                <span class="counter" data-sum="mc" title="Trắc nghiệm nhiều lựa chọn" data-state="empty"><span class="dot"></span>MC <b>0</b>/18</span>
+                <span class="counter" data-sum="tf" title="Đúng – Sai" data-state="empty"><span class="dot"></span>Đ/S <b>0</b>/4</span>
+                <span class="counter" data-sum="sa" title="Trả lời ngắn" data-state="empty"><span class="dot"></span>TLN <b>0</b>/6</span>
+                <div class="total">Tổng số câu hỏi: <span id="total-questions">0</span></div>
+            </div>
+            <div class="buttons">
+                <button type="button" class="btn ghost" id="btn-reset">Đặt lại</button>
+                <button type="button" class="btn secondary" onclick="exportToWord()">Xuất file Word</button>
+                <button type="button" class="btn primary" onclick="generateExam()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>
+                    Tạo đề kiểm tra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./NGÂN HÀNG CÂU HỎI 12_files/nganhangdesinh12.js"></script>
+
+    <!-- =====================================================================
+         BỔ SUNG: ảnh vừa khổ A4 + căn giữa, phương án chia 4 / 2 / 1 cột
+         Đoạn này chạy SAU nganhangdesinh12.js nên tự thay thế hàm
+         exportToWord() cũ và bổ sung cho generateExam() — không cần sửa file .js
+         ===================================================================== -->
+    <script>
+        (function () {
+            // ===== Cấu hình =====
+            const WORD_MAX_IMG_W = 600;  // px ≈ 15,9 cm, vừa vùng in A4 (21 cm − 2 lề × 2 cm)
+            const WORD_MAX_IMG_H = 600;  // px, tránh ảnh quá cao chiếm cả trang
+            const OPT_4COL_MAX = 20;     // phương án dài nhất ≤ 20 ký tự → 4 cột
+            const OPT_2COL_MAX = 42;     // phương án dài nhất ≤ 42 ký tự → 2 cột; dài hơn → 1 cột
+
+            // Tạo mảng rỗng cho các chủ đề/mức chưa có câu hỏi để nút "Tạo đề" không bị lỗi
+            function ensureBank() {
+                if (typeof questionBank === 'undefined') return;
+                document.querySelectorAll('.controls input[type="number"]').forEach(inp => {
+                    const [key, lv] = inp.id.split('-l');
+                    if (!questionBank[key]) questionBank[key] = {};
+                    if (!questionBank[key]['level' + lv]) questionBank[key]['level' + lv] = [];
+                });
+            }
+            ensureBank();
+
+            // Chia các phương án trắc nghiệm thành 4 / 2 / 1 cột tùy độ dài
+            function layoutOptions(root) {
+                root.querySelectorAll('[class$="-options"]').forEach(box => {
+                    const opts = Array.from(box.children).map(o => {
+                        const inner = o.querySelector('div') || o;
+                        return { html: inner.innerHTML.trim(), len: inner.textContent.trim().length };
+                    });
+                    if (!opts.length) return;
+
+                    const maxLen = Math.max(...opts.map(o => o.len));
+                    const cols = maxLen <= OPT_4COL_MAX ? 4 : (maxLen <= OPT_2COL_MAX ? 2 : 1);
+
+                    let html;
+                    if (cols === 1) {
+                        html = opts.map(o => `<p style="margin:2pt 0 2pt 0">${o.html}</p>`).join('');
+                    } else {
+                        const w = Math.floor(100 / cols);
+                        html = '<table class="opt-table" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;border:none">';
+                        for (let i = 0; i < opts.length; i += cols) {
+                            html += '<tr>';
+                            for (let j = i; j < i + cols; j++) {
+                                html += `<td width="${w}%" valign="top" style="width:${w}%;border:none;padding:2pt 4pt 2pt 0">${opts[j] ? opts[j].html : ''}</td>`;
+                            }
+                            html += '</tr>';
+                        }
+                        html += '</table>';
+                    }
+                    const wrap = document.createElement('div');
+                    wrap.className = 'options-layout';
+                    wrap.innerHTML = html;
+                    box.replaceWith(wrap);
+                });
+            }
+
+            // Đọc ảnh → base64 + kích thước gốc (ảnh lỗi trả về null, không treo)
+            function imageToBase64(src) {
+                return new Promise(resolve => {
+                    const im = new Image();
+                    im.onload = () => {
+                        const w = im.naturalWidth, h = im.naturalHeight;
+                        try {
+                            const c = document.createElement('canvas');
+                            c.width = w; c.height = h;
+                            c.getContext('2d').drawImage(im, 0, 0);
+                            resolve({ data: c.toDataURL('image/png'), w, h });
+                        } catch (e) {
+                            resolve({ data: src, w, h }); // ảnh khác nguồn: giữ đường dẫn gốc
+                        }
+                    };
+                    im.onerror = () => resolve(null);
+                    im.src = src;
+                });
+            }
+
+            // Thu nhỏ ảnh vừa trang A4 (giữ tỉ lệ) và căn giữa
+            async function fitImagesForWord(root) {
+                const imgs = Array.from(root.querySelectorAll('img'));
+                for (const img of imgs) {
+                    const info = await imageToBase64(img.src);
+                    if (!info || !info.w) { img.remove(); continue; }
+                    const ratio = Math.min(1, WORD_MAX_IMG_W / info.w, WORD_MAX_IMG_H / info.h);
+                    const w = Math.round(info.w * ratio), h = Math.round(info.h * ratio);
+
+                    const p = document.createElement('p');
+                    p.setAttribute('align', 'center');
+                    p.style.cssText = 'text-align:center;margin:6pt 0';
+                    p.innerHTML = `<img src="${info.data}" width="${w}" height="${h}" style="width:${w}px;height:${h}px">`;
+                    img.replaceWith(p);
+                }
+            }
+
+            // Bổ sung cho generateExam(): sau khi tạo đề, chia cột phương án để xem trước
+            const originalGenerateExam = window.generateExam;
+            window.generateExam = function () {
+                ensureBank();
+                const result = originalGenerateExam.apply(this, arguments);
+                const exam = document.getElementById('exam-content');
+                if (exam) layoutOptions(exam);
+                return result;
+            };
+
+            // Thay thế hoàn toàn exportToWord() cũ
+            window.exportToWord = async function () {
+                const examEl = document.getElementById('exam-content');
+                if (!examEl || !examEl.innerHTML.trim()) {
+                    alert('Hãy bấm "Tạo đề kiểm tra" trước khi xuất file.');
+                    return;
+                }
+
+                const clone = examEl.cloneNode(true);
+                layoutOptions(clone);            // phòng trường hợp chưa chia cột
+                await fitImagesForWord(clone);   // ảnh vừa khổ A4, căn giữa
+
+                const answersContent = document.getElementById('answers-content').innerHTML;
+
+                const html = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<style>
+                @page Section1 { size: 21cm 29.7cm; margin: 2cm 2cm 2cm 2cm; }
+                div.Section1 { page: Section1; }
+                body { font-family: Cambria, 'Times New Roman', serif; font-size: 12pt; text-align: justify; }
+                .question { margin-bottom: 10pt; page-break-inside: avoid; }
+                .question p { margin: 2pt 0; }
+                table.opt-table td { border: none; vertical-align: top; }
+</style>
+</head>
+<body>
+<div class="Section1">
+                ${clone.innerHTML}
+                <div class="answers">${answersContent}</div>
+</div>
+</body>
+</html>`;
+
+                const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.href = url;
+                link.download = 'de-kiem-tra.doc';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            };
+        })();
+    </script>
+
+    <!-- ===================== ĐIỀU KHIỂN GIAO DIỆN ===================== -->
+    <script>
+        (function () {
+            // --- Tabs ma trận ---
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tab.dataset.tab));
+                });
+            });
+
+            // --- Bộ đếm số câu ---
+            const inputs = Array.from(document.querySelectorAll('.controls input[type="number"]'));
+            const targets = { mc: 18, tf: 4, sa: 6 };
+            const num = i => { const v = parseInt(i.value, 10); return isNaN(v) || v < 0 ? 0 : v; };
+
+            function refresh() {
+                const sums = { mc: 0, tf: 0, sa: 0 };
+                inputs.forEach(i => {
+                    const v = num(i);
+                    sums[i.id.slice(0, 2)] += v;
+                    i.classList.toggle('is-zero', v === 0);
+                });
+                document.querySelectorAll('tr[data-row]').forEach(tr => {
+                    let s = 0;
+                    tr.querySelectorAll('input').forEach(i => s += num(i));
+                    tr.querySelector('.row-total').textContent = s || '–';
+                    tr.classList.toggle('has-value', s > 0);
+                });
+                Object.keys(targets).forEach(k => {
+                    const el = document.querySelector(`[data-sum="${k}"]`);
+                    el.querySelector('b').textContent = sums[k];
+                    el.dataset.state = sums[k] === 0 ? 'empty'
+                        : sums[k] === targets[k] ? 'ok'
+                        : sums[k] > targets[k] ? 'over' : 'under';
+                });
+                document.getElementById('total-questions').textContent = sums.mc + sums.tf + sums.sa;
+            }
+
+            inputs.forEach(i => {
+                i.addEventListener('input', refresh);
+                i.addEventListener('change', refresh);
+                i.addEventListener('focus', () => i.select());
+            });
+
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                if (!confirm('Đặt toàn bộ số câu về 0?')) return;
+                inputs.forEach(i => {
+                    i.value = 0;
+                    i.dispatchEvent(new Event('input', { bubbles: true }));
+                    i.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+                refresh();
+            });
+
+            // --- Khu vực đề: hiện khi có nội dung ---
+            const exam = document.getElementById('exam-content');
+            const answers = document.getElementById('answers-content');
+            const output = document.getElementById('output');
+            const paper = document.getElementById('paper');
+            function updateOutput() {
+                const has = !!(exam.innerHTML.trim() || answers.innerHTML.trim());
+                output.classList.toggle('has-content', has);
+                paper.hidden = !has;
+            }
+            new MutationObserver(updateOutput).observe(exam, { childList: true, subtree: true, characterData: true });
+            new MutationObserver(updateOutput).observe(answers, { childList: true, subtree: true, characterData: true });
+
+            // Sau khi tạo đề: cuộn tới phần xem trước
+            const prevGenerate = window.generateExam;
+            window.generateExam = function () {
+                const r = prevGenerate.apply(this, arguments);
+                updateOutput();
+                if (exam.innerHTML.trim()) setTimeout(() => output.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+                return r;
+            };
+
+            refresh();
+            updateOutput();
+        })();
+    </script>
+
+</body></html>
